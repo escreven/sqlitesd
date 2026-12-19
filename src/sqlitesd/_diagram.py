@@ -202,11 +202,22 @@ class Subschema(Group):
 class SameRank(Group):
     __slots__ = ()
 
+    #
     # NOTE: For SameRank members can only be table names since "rank=same"
     # can't be overridden in a subgraph.
+    #
+
     def __init__(self, *members:str):
-        members = _check_iter(members, lambda member:
-                              _check_str(member, "SameRank member"))
+        for member in members:
+            match member:
+                case str() if member:
+                    pass
+                case Group():
+                    raise ValueError(
+                        "SameRank members cannot be groups")
+                case _:
+                    raise ValueError(
+                        "SameRank members must be table name strings")
         self._members = members
 
     def _set_attrs(self, block:Block, stylesheet:Stylesheet) -> None:
@@ -224,8 +235,10 @@ class Reference:
     _to_table   : str
 
     def __init__(self, from_table:str, from_cols:Iterable[str], to_table:str):
+        if not (from_cols := tuple(from_cols)):
+            raise ValueError("There must be at least one referencing column")
         self._from_table = from_table
-        self._from_cols = tuple(from_cols)
+        self._from_cols = from_cols
         self._to_table = to_table
 
     def _add_to_schema(self, schema:_Schema):

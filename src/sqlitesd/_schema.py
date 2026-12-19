@@ -187,7 +187,6 @@ def _load_inner(conn:Connection, schema_name:str) -> _Schema:
     def query(sql:str, **parameters) -> list[tuple]:
         cursor = conn.cursor()
         try:
-            cursor.row_factory = None
             cursor.execute(sql,parameters)
             return cursor.fetchall()
         finally:
@@ -199,8 +198,9 @@ def _load_inner(conn:Connection, schema_name:str) -> _Schema:
 
     if not query("""
             select 1 from pragma_database_list()
-            where name = :schema_name""", schema_name=schema_name):
-        raise ValueError("Connection has no schema named {schema_name!r}")
+            where lower(name) = lower(:schema_name)""",
+            schema_name=schema_name):
+        raise ValueError(f"Connection has no schema named {schema_name!r}")
 
     #
     # Load initial table definitions.
@@ -314,19 +314,23 @@ def _load_inner(conn:Connection, schema_name:str) -> _Schema:
 
     return _Schema(tables=tables)
 
-
 #
-# Load a schema wrapped in a savepoint.
+# Load a schema wrapped in a savepoint with default text and row factories.
 #
 
 def _load_with_savepoint(conn:Connection, schema_name:str):
     conn.execute("savepoint _sqlitesd").close()
+    save_text_factory = conn.text_factory
+    save_row_factory = conn.row_factory
     try:
+        conn.text_factory = str
+        conn.row_factory = None
         result = _load_inner(conn, schema_name)
     finally:
+        conn.row_factory = save_row_factory
+        conn.text_factory = save_text_factory
         conn.execute("release _sqlitesd").close()
     return result
-
 
 #
 # Load a schema from the specified source.
@@ -345,7 +349,7 @@ def _load_schema(source:Source) -> _Schema:
             filepath = Path(source)
 
         case _:
-            raise ValueError("Invalid source {source!r}")
+            raise ValueError(f"Invalid source {source!r}")
 
     if filepath.suffix == '.sql':
         #
