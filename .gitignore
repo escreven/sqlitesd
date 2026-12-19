@@ -176,11 +176,12 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
-# Temporary output files
+# Transient output files and directory
 .out
+output/
 
 # Ignored version of op.sh that makes it easier to test op.sh changes related
-# to requring a clean, synchronized tree.
+# to requiring a clean, synchronized tree.
 private-op.sh
 
 #

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #
-# op.sh - A build and deployment script for gvdot.
+# op.sh - A build and deployment script for sqlitesd.
 #
 
 set -euo pipefail
@@ -47,16 +47,16 @@ function fetch_all {
 #
 
 function wheel_file {
-    echo "dist/gvdot-$1-py3-none-any.whl"
+    echo "dist/sqlitesd-$1-py3-none-any.whl"
 }
 
 function sdist_file {
-    echo "dist/gvdot-$1.tar.gz"
+    echo "dist/sqlitesd-$1.tar.gz"
 }
 
 #
 # Succeed iff all version markers in the project are identical (currently in
-# pyproject.toml and gvdot/_core.py.)  Output is the consistent version.
+# pyproject.toml and sqlitesd/_core.py.)  Output is the consistent version.
 #
 
 function require_consistent_version {
@@ -71,14 +71,14 @@ function require_consistent_version {
     local python_version
     python_version=$(\
         sed -n 's/^__version__ = "\([^"][^"]*\)"/\1/p' \
-            src/gvdot/__init__.py)
+            src/sqlitesd/__init__.py)
 
     [[ -z $python_version ]] \
-        && fail "Could not find version in src/gvdot/__init__.py"
+        && fail "Could not find version in src/sqlitesd/__init__.py"
 
     [[ $pyproject_version == "$python_version" ]] \
         || fail "Version mismatch: pyproject.toml ($pyproject_version)" \
-                "!= src/gvdot/__init__.py ($python_version)"
+                "!= src/sqlitesd/__init__.py ($python_version)"
 
     echo "$python_version"
 }
@@ -197,11 +197,11 @@ function require_git_clean {
 }
 
 #
-# Require the top-level PYPI.md to be in a deployable state.
+# Require the top-level README.md to be in a deployable state.
 #
 
 function require_deployable_README {
-    $PYTHON PYPI-check.py || fail "PYPI.md is not deployable"
+    $PYTHON README-check.py || fail "README.md is not deployable"
 }
 
 #
@@ -211,7 +211,7 @@ function require_deployable_README {
 function report_coverage {
 
     $PYTHON -m coverage run --branch \
-        --include 'src/gvdot/*.py' test/main.py
+        --include 'src/sqlitesd/*.py' test/main.py
 
     $PYTHON -m coverage report -m
 
@@ -268,9 +268,9 @@ function build_dist {
     echo "Building version $version"
     $PYTHON -m build
 
-    if [[ -d src/gvdot.egg-info ]]; then
+    if [[ -d src/sqlitesd.egg-info ]]; then
         echo "Deleting egg-info"
-        /bin/rm -r -f src/gvdot.egg-info
+        /bin/rm -r -f src/sqlitesd.egg-info
     fi
 }
 
@@ -408,18 +408,18 @@ check_deployment() {
              && python -m pip install ipython notebook pillow coverage ||
         fail "Could not install dependencies."
 
-    echo "Installing gvdot ${repo_version} from ${name}."
+    echo "Installing sqlitesd ${repo_version} from ${name}."
 
     if [[ $repo == pypi ]]; then
         $withenv && python -m pip install --no-deps \
-            --no-cache-dir --refresh-package gvdot \
-            "gvdot==${repo_version}" || \
-                fail "Could not install gvdot ${repo_version} from PyPI"
+            --no-cache-dir --refresh-package sqlitesd \
+            "sqlitesd==${repo_version}" || \
+                fail "Could not install sqlitesd ${repo_version} from PyPI"
     else
         $withenv && python -m pip install --no-deps \
-            --no-cache-dir --refresh-package gvdot \
-            -i https://test.pypi.org/simple/ "gvdot==${repo_version}" || \
-                fail "Could not install gvdot ${repo_version} from TestPyPI"
+            --no-cache-dir --refresh-package sqlitesd \
+            -i https://test.pypi.org/simple/ "sqlitesd==${repo_version}" || \
+                fail "Could not install sqlitesd ${repo_version} from TestPyPI"
     fi
 
     $withenv && python test/main.py || fail \
@@ -427,7 +427,7 @@ check_deployment() {
 
     local python_version=$($withenv && python --version)
     echo
-    echo "$python_version tests for gvdot ${repo_version} succeeded."
+    echo "$python_version tests for sqlitesd ${repo_version} succeeded."
     echo
 }
 
@@ -461,7 +461,7 @@ usage() {
     echo "    check-dist          Verify the distribution files"
     echo "    check-clean-main    Verify local repo is on clean main branch"
     echo "    check-source        Verify source code is releasable"
-    echo "    check-README        Verify PYPI.md is deployable"
+    echo "    check-README        Verify README.md is deployable"
     echo "    check-pypi          Verify PyPI deployment"
     echo "    check-testpypi      Verify TestPyPI deployment"
     echo "    declare-release     Tag current clean main branch as a release"
@@ -483,15 +483,15 @@ usage() {
 #
 # This script should be at the root of the project directory -- go there.  The
 # project must have a pyproject.toml file, and the project name must be
-# gvdot.
+# sqlitesd.
 #
 
 cd "$(dirname "$BASH_SOURCE")"
 
 [[ -f pyproject.toml ]] || fail "No pyproject.toml"
 
-grep -qE 'name\s*=\s*"gvdot"' pyproject.toml \
-    || fail "Project name is not gvdot."
+grep -qE 'name\s*=\s*"sqlitesd"' pyproject.toml \
+    || fail "Project name is not sqlitesd."
 
 if [[ $# > 0 && $1 =~ --python=(.*) ]]; then
     PYTHON="${BASH_REMATCH[1]}"
