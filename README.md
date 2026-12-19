@@ -1,4 +1,4 @@
-Generate SQLite schema diagrams from database files or scripts, either
+Generate SQLite schema diagrams from database files and scripts, either
 from the command line or programmatically.
 
 ### Command Line

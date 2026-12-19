@@ -108,7 +108,7 @@ class SubschemaStyle(Style):
 
     _bgcolor : str
 
-    def __init__(self, base:ClusterStyle|None=None, *,
+    def __init__(self, base:SubschemaStyle|None=None, *,
             bgcolor : str|None = None):
 
         _check_color(bgcolor,"bgcolor",noneok=True)

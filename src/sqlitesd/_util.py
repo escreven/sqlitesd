@@ -16,14 +16,14 @@ def _check(value, name:str, type):
 def _check_ge_0(value, name:str, type):
     if not isinstance(value,type):
         raise ValueError(f"{name} must be a {type}")
-    if value is not None and value < 0:
+    if value is not None and not (value >= 0):
         raise ValueError(f"{name} must be >= 0")
 
 
 def _check_gt_0(value, name:str, type):
     if not isinstance(value,type):
         raise ValueError(f"{name} must be a {type}")
-    if value is not None and value <= 0:
+    if value is not None and not (value > 0):
         raise ValueError(f"{name} must be > 0")
 
 
