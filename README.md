@@ -11,7 +11,7 @@ python3 -m sqlitesd db/registration.db -o readme-0.svg
 
 produces
 
-![Readme Example 0](readme-0.svg)
+![Readme Example 0](https://raw.githubusercontent.com/escreven/sqlitesd/main/readme-0.svg)
 
 The diagram depicts the tables and foreign key relationships defined in the
 database.
@@ -26,7 +26,7 @@ python3 -m sqlitesd db/registration.db -o readme-1.svg \
     --cluster person,student,instructor --cluster class,section
 ```
 
-![Readme Example 1](readme-1.svg)
+![Readme Example 1](https://raw.githubusercontent.com/escreven/sqlitesd/main/readme-1.svg)
 
 The ``--cluster`` option directed sqlitesd to place the listed tables close
 together in the diagram.  Clusters are one kind of sqlitesd group.  Another are
@@ -40,7 +40,7 @@ python3 -m sqlitesd db/registration.sql -o readme-2.svg \
     --subschema course,prerequisite,satisfier Catalog
 ```
 
-![Readme Example 2](readme-2.svg)
+![Readme Example 2](https://raw.githubusercontent.com/escreven/sqlitesd/main/readme-2.svg)
 
 Notice the schema source was a SQLite script, not a database file.  Given a
 script, sqlitesd extracts and executes the CREATE and DROP statements in a
@@ -110,7 +110,7 @@ dot.save("readme-3.svg")
 ```
 
 <p align="center">
-<img src="readme-3.svg" width="383" height="273">
+<img src="https://raw.githubusercontent.com/escreven/sqlitesd/main/readme-3.svg" width="383" height="273">
 </p>
 
 Package sqlitesd produces diagrams by using
