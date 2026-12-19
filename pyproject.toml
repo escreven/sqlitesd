@@ -11,7 +11,7 @@ authors = [{ name = "Edward Screven" }]
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "gvdot>=1.6.0"
+    "gvdot>=1.6.2"
 ]
 keywords = [ "sqlite", "database", "schema",
              "diagram", "graphviz" ]
@@ -29,10 +29,12 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Visualization",
 ]
 
+[project.optional-dependencies]
+ipython = ["ipython>=7.23.1"]
+
 [project.urls]
 Homepage = "https://github.com/escreven/sqlitesd"
 Repository = "https://github.com/escreven/sqlitesd"
-Documentation = "https://sqlitesd.readthedocs.io"
 Issues = "https://github.com/escreven/sqlitesd/issues"
 
 [tool.setuptools]

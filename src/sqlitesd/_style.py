@@ -1,0 +1,274 @@
+from __future__ import annotations
+
+from abc import ABC
+from copy import copy
+from dataclasses import dataclass, replace
+from typing import Literal, Self
+
+from ._util import (_check, _check_choice, _check_color, _check_ge_0,
+                    _check_gt_0, _check_str)
+
+
+__all__ = ()
+
+
+##############################################################################
+#                                  STYLES
+##############################################################################
+
+type Location    = Literal['t','b']
+type Decoration  = Literal['bold','italic','underline','overline','none']
+type Align       = Literal['left','center','right']
+type BorderStyle = Literal['solid','dashed','dotted','rounded','none']
+type RankDir     = Literal['TB','LR','BT','RL']
+type ColumnSpec  = Literal['all','keys','refkeys','primarykeys','none']
+type EdgePath    = Literal['free','orthogonal']
+type EdgeCue     = Literal['arrow','crow']
+
+
+class Style(ABC):
+
+    def _inherit(self, base) -> None:
+        for name, value in base.__dict__.items():
+            if not hasattr(self, name):
+                setattr(self, name, value)
+
+    def replace(self, style:Self|None) -> Self:
+        if style is None:
+            return self
+        result = copy(self)
+        for name, value in style.__dict__.items():
+            setattr(result,name,value)
+        return result
+
+
+class TitleStyle(Style):
+
+    _face       : str
+    _size       : int
+    _color      : str
+    _decoration : Decoration
+    _align      : Align
+
+    def __init__(self, base:TitleStyle|None=None, *,
+            face       : str|None        = None,
+            size       : int|None        = None,
+            color      : str|None        = None,
+            decoration : Decoration|None = None,
+            align      : Align|None      = None):
+
+        _check_str(face,"face",noneok=True)
+        _check_gt_0(size,"size",int|None)
+        _check_color(color,"color",noneok=True)
+        _check_choice(decoration,"decoration",Decoration,noneok=True)
+        _check_choice(align,"align",Align,noneok=True)
+
+        if face       is not None: self._face       = face
+        if size       is not None: self._size       = size
+        if color      is not None: self._color      = color
+        if decoration is not None: self._decoration = decoration
+        if align      is not None: self._align      = align
+
+        if base is not None:
+            self._inherit(base)
+
+
+class ClusterStyle(Style):
+
+    _bgcolor      : str
+    _border_style : BorderStyle
+    _border_width : float
+    _border_color : str
+    _margin       : float
+
+    def __init__(self, base:ClusterStyle|None=None, *,
+            bgcolor      : str|None         = None,
+            border_style : BorderStyle|None = None,
+            border_width : float|None       = None,
+            border_color : str|None         = None,
+            margin       : float|None       = None):
+
+        _check_color(bgcolor,"bgcolor",noneok=True)
+        _check_choice(border_style,"border_style",BorderStyle,noneok=True)
+        _check_ge_0(border_width,"border_width",float|int|None)
+        _check_color(border_color,"border_color",noneok=True)
+        _check_ge_0(margin,"margin",float|int|None)
+
+        if bgcolor      is not None: self._bgcolor      = bgcolor
+        if border_style is not None: self._border_style = border_style
+        if border_width is not None: self._border_width = border_width
+        if border_color is not None: self._border_color = border_color
+        if margin       is not None: self._margin       = margin
+
+        if base is not None:
+            self._inherit(base)
+
+
+class SubschemaStyle(Style):
+
+    _bgcolor : str
+
+    def __init__(self, base:ClusterStyle|None=None, *,
+            bgcolor : str|None = None):
+
+        _check_color(bgcolor,"bgcolor",noneok=True)
+
+        if bgcolor is not None: self._bgcolor = bgcolor
+
+        if base is not None:
+            self._inherit(base)
+
+
+class DiagramStyle(Style):
+
+    _rankdir           : RankDir
+    _separation        : float
+    _show_indexed      : bool
+    _full_indicia      : bool
+    _column_spec       : ColumnSpec
+    _bgcolor           : str
+    _border_width      : int
+    _border_color      : str
+    _tablename_face    : str
+    _tablename_size    : int
+    _tablename_color   : str
+    _tablename_bgcolor : str
+    _detail_face       : str
+    _detail_bgcolor    : str
+    _colname_size      : int
+    _colname_color     : str
+    _type_size         : int
+    _type_color        : str
+    _indicator_size    : int
+    _pk_color          : str
+    _fk_color          : str
+    _u_color           : str
+    _g_color           : str
+    _n_color           : str
+    _d_color           : str
+    _r_color           : str
+    _edge_path         : EdgePath
+    _edge_cue          : EdgeCue
+    _edge_width        : float
+    _edge_color        : str
+    _pad               : float|tuple[float,float]
+
+    def __init__(self, base:DiagramStyle|None=None, *,
+            rankdir          : RankDir|None     = None,
+            separation       : float|None       = None,
+            show_indexed     : bool|None        = None,
+            full_indicia     : bool|None        = None,
+            column_spec      : ColumnSpec|None  = None,
+            bgcolor          : str|None         = None,
+            border_width     : int|None         = None,
+            border_color     : str|None         = None,
+            tablename_face   : str|None         = None,
+            tablename_size   : int|None         = None,
+            tablename_color  : str|None         = None,
+            tablename_bgcolor: str|None         = None,
+            detail_face      : str|None         = None,
+            detail_bgcolor   : str|None         = None,
+            colname_size     : int|None         = None,
+            colname_color    : str|None         = None,
+            type_size        : int|None         = None,
+            type_color       : str|None         = None,
+            indicator_size   : int|None         = None,
+            pk_color         : str|None         = None,
+            fk_color         : str|None         = None,
+            u_color          : str|None         = None,
+            g_color          : str|None         = None,
+            n_color          : str|None         = None,
+            d_color          : str|None         = None,
+            r_color          : str|None         = None,
+            edge_path        : EdgePath|None    = None,
+            edge_cue         : EdgeCue|None     = None,
+            edge_width       : float|None       = None,
+            edge_color       : str|None         = None,
+            pad              : float|tuple[float,float]|None = None):
+
+        _check_choice(rankdir,"rankdir",RankDir,noneok=True)
+        _check_gt_0(separation,"separation",float|int|None)
+        _check(show_indexed,"show_indexed",bool|None)
+        _check(full_indicia,"full_indicia",bool|None)
+        _check_choice(column_spec,"column_spec",ColumnSpec,noneok=True)
+        _check_color(bgcolor,"bgcolor",noneok=True)
+        _check_ge_0(border_width,"border_width",int|None)
+        _check_color(border_color,"border_color",noneok=True)
+        _check_str(tablename_face,"tablename_face",noneok=True)
+        _check_gt_0(tablename_size,"tablename_size",int|None)
+        _check_color(tablename_color,"tablename_color",noneok=True)
+        _check_color(tablename_bgcolor,"tablename_bgcolor",noneok=True)
+        _check_str(detail_face,"detail_face",noneok=True)
+        _check_color(detail_bgcolor,"detail_bgcolor",noneok=True)
+        _check_gt_0(colname_size,"colname_size",int|None)
+        _check_color(colname_color,"colname_color",noneok=True)
+        _check_gt_0(type_size,"type_size",int|None)
+        _check_color(type_color,"type_color",noneok=True)
+        _check_gt_0(indicator_size,"indicator_size",int|None)
+        _check_color(pk_color,"pk_color",noneok=True)
+        _check_color(fk_color,"fk_color",noneok=True)
+        _check_color(u_color,"u_color",noneok=True)
+        _check_color(g_color,"g_color",noneok=True)
+        _check_color(n_color,"n_color",noneok=True)
+        _check_color(d_color,"d_color",noneok=True)
+        _check_color(r_color,"r_color",noneok=True)
+        _check_choice(edge_path,"edge_path",EdgePath,noneok=True)
+        _check_choice(edge_cue,"edge_cue",EdgeCue,noneok=True)
+        _check_ge_0(edge_width,"edge_width",float|int|None)
+        _check_color(edge_color,"edge_color",noneok=True)
+        match pad:
+            case (xpad, ypad):
+                _check_ge_0(xpad,"pad x",float|int)
+                _check_ge_0(ypad,"pad y",float|int)
+            case (_,), (_, _, *_):
+                raise ValueError("pad must be a single value or a pair")
+            case _:
+                _check_ge_0(pad,"pad",float|int|None)
+
+        if rankdir           is not None: self._rankdir        = rankdir
+        if separation        is not None: self._separation     = separation
+        if show_indexed      is not None: self._show_indexed   = show_indexed
+        if full_indicia      is not None: self._full_indicia   = full_indicia
+        if column_spec       is not None: self._column_spec    = column_spec
+        if bgcolor       is not None: self._bgcolor    = bgcolor
+        if border_width      is not None: self._border_width   = border_width
+        if border_color      is not None: self._border_color   = border_color
+        if tablename_face    is not None: self._tablename_face = tablename_face
+        if tablename_size    is not None: self._tablename_size = tablename_size
+        if tablename_color   is not None:
+            self._tablename_color = tablename_color
+        if tablename_bgcolor is not None:
+            self._tablename_bgcolor = tablename_bgcolor
+        if detail_face       is not None: self._detail_face    = detail_face
+        if detail_bgcolor    is not None: self._detail_bgcolor = detail_bgcolor
+        if colname_size      is not None: self._colname_size   = colname_size
+        if colname_color     is not None: self._colname_color  = colname_color
+        if type_size         is not None: self._type_size      = type_size
+        if type_color        is not None: self._type_color     = type_color
+        if indicator_size    is not None: self._indicator_size = indicator_size
+        if pk_color          is not None: self._pk_color       = pk_color
+        if fk_color          is not None: self._fk_color       = fk_color
+        if u_color           is not None: self._u_color        = u_color
+        if g_color           is not None: self._g_color        = g_color
+        if n_color           is not None: self._n_color        = n_color
+        if d_color           is not None: self._d_color        = d_color
+        if r_color           is not None: self._r_color        = r_color
+        if edge_path         is not None: self._edge_path      = edge_path
+        if edge_cue          is not None: self._edge_cue       = edge_cue
+        if edge_width        is not None: self._edge_width     = edge_width
+        if edge_color        is not None: self._edge_color     = edge_color
+        if pad               is not None: self._pad            = pad
+
+        if base is not None:
+            self._inherit(base)
+
+
+@dataclass(eq=False, slots=True, frozen=True)
+class Stylesheet:
+    diagram_title_style   : TitleStyle
+    cluster_title_style   : TitleStyle
+    subschema_title_style : TitleStyle
+    cluster_style         : ClusterStyle
+    subschema_style       : SubschemaStyle
+    subschema_colors      : tuple[str,...]
+    diagram_style         : DiagramStyle
