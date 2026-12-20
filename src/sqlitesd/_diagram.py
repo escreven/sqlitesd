@@ -344,6 +344,9 @@ def _table_markup(table:_Table, style:DiagramStyle) -> Markup:
             tag   = tags[0]
             trait = traits[0]
 
+        coltype = col.type
+        if not coltype: coltype = " "
+
         tr = TR()
 
         if show_indexed:
@@ -354,7 +357,7 @@ def _table_markup(table:_Table, style:DiagramStyle) -> Markup:
         tr.add(
             TD(tag, align="left"),
             TD(Font(col.name + " ", point_size=colname_size), align="left"),
-            TD(Font(col.type, point_size=type_size, color=type_color),
+            TD(Font(coltype, point_size=type_size, color=type_color),
             align="left"),
             TD(trait, align="left"))
 
