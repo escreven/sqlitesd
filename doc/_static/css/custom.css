@@ -1,0 +1,87 @@
+css
+/* Target code blocks in a table with the 'no-margin-code' class */
+.sqlitesd-example-table .highlight,
+.sqlitesd-example-table .highlight-python,
+.sqlitesd-example-table .highlight-graphviz {
+    margin-bottom: 0 !important;
+}
+
+/* Optional: Also remove margin from any paragraphs inside the table cells */
+.sqlitesd-example-table td p {
+    margin-bottom: 0 !important;
+}
+
+.sqlitesd-example-table td,
+.sqlitesd-example-table th {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.sqlitesd-example-table div.highlight {
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 0 !important;
+}
+
+.my-col-1-header th:first-child,
+.my-col-1-header td:first-child {
+    font-weight: bold;
+    text-align: right;
+}
+
+.custom-box {
+    padding: 15px;
+    border: 1px solid #2980b9;
+    background-color: #f0f7fb;
+    border-radius: 1px;
+    margin-bottom: 24px;
+}
+.custom-box p {
+    margin-bottom: 0px;
+}
+
+/* Style for the :program: roles */
+.program {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    padding: 2px 2px;
+}
+
+/* Pull designated lists in tighter with preceding paragraph and add vertical
+   space between items */
+
+ol.nice-list, ul.nice-list {
+    margin-left: 24px;
+    margin-top: -12px;
+}
+
+ol.nice-list li, ul.nice-list li {
+    margin-bottom: 12px;
+}
+
+/* Pull designated lists in tighter with preceding paragraph */
+
+ol.compact-nice-list, ul.compact-nice-list {
+    margin-left: 24px;
+    margin-top: -12px;
+}
+
+.examples-toc img {
+    height: 240px;
+    width:100%;
+}
+
+.index-examples img {
+    height: 100px;
+    width:100%;
+}
+
+/* Wrap text in tables */
+.wy-table-responsive table.wrap-table td,
+.wy-table-responsive table.wrap-table th {
+    white-space: normal;
+}
+
+table.center-all :is(td, th) {
+    text-align: center;
+}
