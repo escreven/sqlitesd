@@ -119,8 +119,8 @@ def _title(values:Sequence[str]) -> Title:
 # parents.
 #
 # Group kind priorities mean that if "a,b" is given as a subschema, cluster,
-# and samerank group in any order, the result is a subschema->cluster->samerank
-# hierarchy.
+# and same-rank group in any order, the result is a
+# subschema->cluster->samerank hierarchy.
 #
 
 class _GroupArg:
@@ -280,7 +280,7 @@ _EPILOGUE="""
 `TITLE` can be any string.  If it consists of text separated by newlines, those
 text items will be on separate lines in the diagram.
 
-`LOCATION` is either t or b meaning top or bottom.  The default is t (top).
+`LOCATION` is either t or b, meaning top or bottom.  The default is t (top).
 
 `TABLES` is a string consisting of a comma-separated list of table names
 including optional whitespace.  Any table name (or `REFERENCE` column name)
@@ -292,10 +292,10 @@ SQLite SQL syntax.  Examples:
     --add-reference '"order line" (order_id) references order'
 
 Groups can be nested, with group membership determining the group hierarchy.
-The group hierarchy is strict: a group must disjoint from, a subset of, or a
+The group hierarchy is strict: a group must be disjoint from, a subset of, or a
 superset of every other group.  So, '--samerank b,c' is compatible with
 '--subschema a,b,c', but '--samerank c,d' is not.  Duplicate groups of the same
-kind are not allowed.
+kind are not allowed.  Samerank groups may not contain other groups.
 """
 
 def _pad(text:str) -> float|tuple[float, float]:
@@ -354,9 +354,8 @@ def _parser() -> argparse.ArgumentParser:
     style.add_argument('-e', '--stylesheet', type=_stylesheet, default=light,
         metavar='STYLESHEET',
         help="Select a stylesheet, one of "
-             f"{', '.join(ssnames)}. The background is transparent "
-             ' if no background component is included. '
-             'The default is "light".')
+             f'{', '.join(ssnames)}.  "light" and "dark" have transparent '
+             'backgrounds.  The default is "light".')
 
     style.add_argument('-d', '--rankdir', type=str.upper,
         choices=get_args(RankDir.__value__),
@@ -376,14 +375,14 @@ def _parser() -> argparse.ArgumentParser:
         choices=('arrow','crow'),
         help="Foreign key edge parent/child cue. By default, arrowheads on "
              "the parent side indicate reference direction. Choice crow "
-             "uses a traditional crow's foot or cross bar on the child side "
+             "uses a traditional crow's foot or crossbar on the child side "
              "instead.")
 
     style.add_argument('-x', '--show-indexed', action='store_true',
         help="Mark indexed columns.")
 
     style.add_argument('-u', '--full-indicia', action='store_true',
-        help="Show all applicable column indicators.")
+        help="Show all applicable key tags and value traits.")
 
     style.add_argument('-m', '--pad', type=_pad, metavar='X[,Y]',
         help="Empty space surrounding all diagram elements measured in "
@@ -422,7 +421,8 @@ def _parser() -> argparse.ArgumentParser:
 
     content.add_argument('-r', '--add-reference', action='append',
         type=_reference, metavar='REFERENCE',
-        help="Add a 'child_table(column [, column]...) REFERENCES parent_table'"
+        help="Add a "
+             "'child_table(column [, column]...) [REFERENCES] parent_table' "
              "foreign key reference to the diagram.  This option can be "
              "repeated to add more than one reference.")
 

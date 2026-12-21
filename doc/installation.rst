@@ -13,7 +13,7 @@ To ensure the optional notebook support is enabled, use
 
 .. code:: console
 
-    $ pip install sqlitesd[ipython]
+    $ pip install 'sqlitesd[ipython]'
 
 You can also clone the repo and install it directly.
 

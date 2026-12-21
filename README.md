@@ -29,8 +29,8 @@ python3 -m sqlitesd db/registration.db -o readme-1.svg \
 ![Readme Example 1](https://raw.githubusercontent.com/escreven/sqlitesd/main/readme-1.svg)
 
 The ``--cluster`` option directed sqlitesd to place the listed tables close
-together in the diagram.  Clusters are one kind of sqlitesd group.  Another are
-subschemas.
+together in the diagram.  Clusters are one kind of sqlitesd group.  Subschemas
+are another.
 
 ```bash
 python3 -m sqlitesd db/registration.sql -o readme-2.svg \
@@ -122,8 +122,8 @@ which has methods to
 and
 [save](https://gvdot.readthedocs.io/en/latest/reference.html#gvdot.Dot.save)
 the diagram as an image, retrieve the diagram's [DOT language
-representation](https://gvdot.readthedocs.io/en/latest/reference.html#gvdot.Dot.__str__)
-, and directly
+representation](https://gvdot.readthedocs.io/en/latest/reference.html#gvdot.Dot.__str__),
+and directly
 [show](https://gvdot.readthedocs.io/en/latest/reference.html#gvdot.Dot.show)
 the diagram in a Jupyter notebook.
 
@@ -138,7 +138,7 @@ pip install sqlitesd
 To ensure the optional notebook support is enabled, use
 
 ```bash
-pip install sqlitesd[ipython]
+pip install 'sqlitesd[ipython]'
 ```
 
 You can also clone the repository and install it directly.
@@ -150,7 +150,7 @@ pip install .
 ```
 
 Package sqlitesd requires Python 3.12 or greater and a Graphviz installation.
-You can determine if Graphviz in your `PATH` with
+You can determine if Graphviz is in your `PATH` with
 
  ```bash
  dot -V

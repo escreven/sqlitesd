@@ -23,6 +23,19 @@ __all__ = ()
 ##############################################################################
 
 class Title:
+    """
+    A visible label for a diagram, cluster, or subschema.
+
+    :param content: The label content.  Normally this is simply a string, but
+        it can be Graphviz HTML markup managed by gvdot.  If the content is a
+        :type:`str`, and it consists of multiple text items separated by
+        newlines, each text item will appear on a separate line in the diagram.
+
+    :param location: Where to put the label, either 't' for top or 'b' for
+        bottom.
+
+    :param style: Optional styling for the title.
+    """
     __slots__ = "_content", "_location", "_style"
 
     _content  : TextOrTableContent
@@ -43,7 +56,7 @@ class Title:
     def _markup(self, content:TextOrTableContent,
                 default:TitleStyle) -> TextOrTableContent:
 
-        style = default.replace(self._style)
+        style = default._replace(self._style)
 
         def decorate(content):
             match style._decoration:
@@ -66,12 +79,16 @@ class Title:
                     face=style._face, point_size=style._size)
 
 
-type GroupMember = str | Group
-
-
 class Group(ABC):
+    """
+    A collection of tables used to improve layout or call attention to a
+    logical connection between tables.  A table can be a direct member of at
+    most one group, and every table in a group must exist in the schema.
+    :class:`Cluster` and :class:`Subschema` groups can have both table and
+    :class:`Group` members.
+    """
     __slots__ = "_members"
-    _members : tuple[GroupMember,...]
+    _members : tuple[Group|str,...]
 
     @abstractmethod
     def _set_attrs(self, block:Block, cx:_GroupContext) -> None:
@@ -126,12 +143,23 @@ class _GroupContext:
 
 
 class Cluster(Group):
+    """
+    A group whose members are placed together.  By default, a cluster has no
+    visible manifestation other than effect it has on the diagram layout, but
+    it can be given a title, a border, and a background color.
+
+    :param members: Table names and nested groups.
+
+    :param style: Optional styling for the cluster.
+
+    :param title: An optional cluster title.
+    """
     __slots__ = "_style", "_title"
 
     _style : ClusterStyle|None
     _title : Title|None
 
-    def __init__(self, *members:GroupMember,
+    def __init__(self, *members:str|Group,
                  style:ClusterStyle|None=None,
                  title:Title|None=None):
 
@@ -145,7 +173,7 @@ class Cluster(Group):
 
     def _set_attrs(self, block:Block, cx:_GroupContext) -> None:
 
-        style = cx.stylesheet.cluster_style.replace(self._style)
+        style = cx.stylesheet.cluster_style._replace(self._style)
 
         block.graph(cluster=True, peripheries=0, style="solid",
                     margin=style._margin, bgcolor=style._bgcolor)
@@ -162,12 +190,27 @@ class Cluster(Group):
 
 
 class Subschema(Group):
+    """
+    A group whose members are placed together in a shaded area with rounded
+    corners.
+
+    :param members: Table names and nested groups.
+
+    :param style: Optional styling for the subschema.  If no background color
+        is specified by the style or stylesheet, colors are assigned cyclically
+        from the stylesheet's subschema colors.
+
+    :param title: An optional subschema title.
+
+    While clusters can be styled to have the same appearance as subschemas,
+    :class:`Subschema` is a convenient shortcut.
+    """
     __slots__ = "_style", "_title"
 
     _style : SubschemaStyle|None
     _title : Title|None
 
-    def __init__(self, *members:GroupMember,
+    def __init__(self, *members:str|Group,
                  style:SubschemaStyle|None=None,
                  title:Title|None=None):
 
@@ -181,7 +224,7 @@ class Subschema(Group):
 
     def _set_attrs(self, block:Block, cx:_GroupContext) -> None:
 
-        style = cx.stylesheet.subschema_style.replace(self._style)
+        style = cx.stylesheet.subschema_style._replace(self._style)
 
         if hasattr(style,"_bgcolor"):
             bgcolor = style._bgcolor
@@ -200,6 +243,12 @@ class Subschema(Group):
 
 
 class SameRank(Group):
+    """
+    A group of tables placed on the same rank.  Ranks are columns in a
+    left-to-right or left-to-right layout, and rows otherwise.
+
+    :param members: Table names.
+    """
     __slots__ = ()
 
     #
@@ -230,6 +279,22 @@ class SameRank(Group):
 
 
 class Reference:
+    """
+    An additional foreign key reference.
+
+    :param from_table: The name of the referencing (child) table.
+
+    :param from_cols: The referencing column names.
+
+    :param to_table: The name of the referenced (parent) table.
+
+    :raises ValueError: ``from_cols`` is empty.
+
+    While in a database schema a foreign key constraint can include referenced
+    column names, those names don't appear in the diagram, and therefore are
+    not needed for :class:`Reference` objects.
+    """
+
     _from_table : str
     _from_cols  : tuple[str,...]
     _to_table   : str
@@ -391,9 +456,36 @@ def schema_diagram(source:Source, *,
                    groups:Iterable[Group]|None=None,
                    tables:Iterable[str]|None=None,
                    style:DiagramStyle|None=None,
-                   stylesheet:Stylesheet=light,
+                   stylesheet:Stylesheet|None=None,
                    additional_refs:Iterable[Reference]|None=None,
                    ) -> Dot:
+    """
+    Generate a SQLite database schema diagram.
+
+    :param source: The source of the schema definition.
+
+    :param title: An optional diagram title.
+
+    :param groups: Optional table groups.
+
+    :param tables: Tables to include in the diagram.  By default, all tables
+        are included.  While all tables in groups must exist in the schema, it
+        is not an error if a group contains a table that is not included in
+        ``tables``.
+
+    :param style: Optional styling for the diagram.
+
+    :param stylesheet: A collection of style defaults.  The default stylesheet
+        is ``light``.
+
+    :param additional_refs: Additional foreign key references to add to the
+        diagram.
+
+    :return: A gvdot :class:`~gvdot.Dot` object.
+    """
+
+    if not stylesheet:
+        stylesheet = light
 
     _check(title,"title",Title|None)
     _check(style,"style",DiagramStyle|None)
@@ -414,7 +506,7 @@ def schema_diagram(source:Source, *,
     for ref in additional_refs:
         ref._add_to_schema(schema)
 
-    style = stylesheet.diagram_style.replace(style)
+    style = stylesheet.diagram_style._replace(style)
 
     dot = Dot(directed=True, multigraph=True).use_theme(
         _crow_theme if style._edge_cue == 'crow' else _arrow_theme)

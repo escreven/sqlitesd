@@ -27,9 +27,10 @@ A schema definition source.  A source can be
 2.  An existing SQLite database file.  The diagrammer opens the database file
     in read-only mode and depicts its "main" schema.
 
-3.  A SQlite script.  The diagrammer extracts DROP and CREATE statements from
-    the script and executes those statements in a SQLite ``:memory:`` database,
-    depicting the resulting schema.
+3.  A SQLite script file (a file with extension ``.sql``).  The diagrammer
+    extracts DROP and CREATE statements from the script and executes those
+    statements in a SQLite ``:memory:`` database, depicting the resulting
+    schema.
 """
 
 class ScriptError(RuntimeError):
