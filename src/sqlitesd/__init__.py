@@ -2,7 +2,7 @@
 Generate SQLite schema diagrams.
 """
 
-__version__ = "0.1.1dev1"
+__version__ = "0.2.0"
 
 __all__ = (
     "Source", "ScriptError",
