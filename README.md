@@ -1,7 +1,7 @@
 Generate SQLite schema diagrams from database files and scripts, either
 from the command line or programmatically.
 
-### Command Line
+## Command Line
 
 Given a database file `db/registration.db`, running the command
 
@@ -46,7 +46,7 @@ Notice the schema source was a SQLite script, not a database file.  Given a
 script, sqlitesd extracts and executes the CREATE and DROP statements in a
 SQLite `:memory:` database, then produces a diagram for the resulting schema.
 
-### Programmatic Generation
+## Programmatic Generation
 
 The Python code below is equivalent to the commands above.
 
@@ -127,7 +127,11 @@ and directly
 [show](https://gvdot.readthedocs.io/en/latest/reference.html#gvdot.Dot.show)
 the diagram in a Jupyter notebook.
 
-### Installation
+## Documentation
+
+See [sqlitesd.readthedocs.io](https://sqlitesd.readthedocs.io).
+
+## Installation
 
 You can install sqlitesd from PyPI with
 

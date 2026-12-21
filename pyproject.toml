@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sqlitesd"
-version = "0.2.0"
+version = "0.2.1"
 description = "Generate SQLite schema diagrams."
 readme = "README.md"
 authors = [{ name = "Edward Screven" }]
@@ -35,6 +35,7 @@ ipython = ["ipython>=7.23.1"]
 [project.urls]
 Homepage = "https://github.com/escreven/sqlitesd"
 Repository = "https://github.com/escreven/sqlitesd"
+Documentation = "https://sqlitesd.readthedocs.io"
 Issues = "https://github.com/escreven/sqlitesd/issues"
 
 [tool.setuptools]
