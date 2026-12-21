@@ -33,6 +33,7 @@ html_show_sourcelink = False
 
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3', None),
+    'gvdot': ('https://gvdot.readthedocs.io/en/latest/', None),
 }
 
 add_module_names = False

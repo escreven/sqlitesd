@@ -111,7 +111,7 @@ Styling
     Specify how the parent and child sides of foreign key references are
     indicated.  With ``arrow`` (the default), arrowheads on the parent side
     indicate reference direction.  With ``crow``, a traditional crow's foot or
-    cross bar mark the child side.
+    crossbar mark the child side.
 
     See the :ref:`edge illustrations <edge_illustrations>` in the Overview.
 
@@ -141,7 +141,7 @@ Adornments
 ``TITLE`` can be any string.  If it consists of text separated by newlines,
 those text items will be on separate lines in the diagram.
 
-``LOCATION`` is either t or b meaning top or bottom.  The default is t (top).
+``LOCATION`` is either t or b, meaning top or bottom.  The default is t (top).
 
 Groups
 ------
@@ -164,9 +164,9 @@ Groups
     layout.  This option can be repeated to specify multiple same-rank groups.
 
 ``TABLES`` is a string consisting of a comma-separated list of table names
-including optional whitespace.  Any table name with embedded spaces or commas
-must be quoted within the ``TABLES`` argument with double quotes, backticks, or
-square brackets as per the SQLite SQL syntax.
+including optional whitespace.  Any table name with embedded spaces, commas,
+parentheses, or square brackets must be quoted within the ``TABLES`` argument
+with double quotes, backticks, or square brackets as per the SQLite SQL syntax.
 
 Examples:
 
@@ -180,7 +180,7 @@ Groups can be nested, with group membership determining the group hierarchy.
 The group hierarchy is strict: a group must disjoint from, a subset of, or a
 superset of every other group.  So, ``--samerank b,c`` is compatible with
 ``--subschema a,b,c``, but ``--samerank c,d`` is not.  Duplicate groups of the
-same kind are not allowed.
+same kind are not allowed, and same-rank groups cannot contain any group.
 
 Example:
 
@@ -227,8 +227,8 @@ Content
             --add-reference 'checkout (book_id, book_no) references copy'
 
     Within a ``REFERENCE``, table and column names that contain embedded
-    spaces, commas or parentheses must be quoted with double quotes, backticks,
-    or square brackets as per the SQLite SQL syntax.
+    spaces, commas, parentheses, or square brackets must be quoted with double
+    quotes, backticks, or square brackets as per the SQLite SQL syntax.
 
     .. code-block:: bash
 

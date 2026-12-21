@@ -76,20 +76,20 @@ and four value traits.
     * - **R**
       - The column is an alias for the table's SQLite ROWID.
     * - **G**
-      - The column is value is generated.
+      - The column's value is generated.
     * - **D**
-      - There is a default value specified by the column.
+      - There is a default value specified for the column.
     * - **?**
-      - The column is nullable.  (There is no NOT NULL constraint).
+      - The column permits NULL values.
 
-Normally, sqlitesd includes at most one tag or trait per column, the first that
-appears in the tables above.  To include every indicator that is applicable,
-use the ``--full-indicia`` command line option or the ``full_indicia=True``
-:class:`DiagramStyle` parameter.
+Normally, sqlitesd includes at most one key tag and one trait per column, the
+first that appears in the tables above.  To include every indicator that is
+applicable, use the ``--full-indicia`` command line option or the
+``full_indicia=True`` :class:`DiagramStyle` parameter.
 
 .. code-block:: bash
 
-    python3 -m sqlitesd db/irrigation.sql -o tables1.svg \
+    python3 -m sqlitesd db/irrigation.sql -o tables2.svg \
         --tables zone,emitter --full-indicia --show-indexed
 
 .. code-block:: python
@@ -115,7 +115,8 @@ Foreign Key References
 When discussing references, we use the terms parent and child to mean
 referenced and referencing tables respectively.
 
-Diagram edges visually communicate four properties of a foreign key reference.
+Diagram edges visually communicate four characteristics of a foreign key
+reference.
 
 .. rst-class:: nice-list
 
@@ -126,20 +127,20 @@ Diagram edges visually communicate four properties of a foreign key reference.
 
     3.  The modality of the reference, either *mandatory* meaning every child
         row must reference a parent row, or *optional* meaning referencing
-        columns values many be null which permits a child row to avoid
+        column values may be null which permits a child row to avoid
         referencing any parent row.
 
     4.  The maximum number of child rows for any parent row, either unlimited
         (the most common case) or one because there is a complete unique index
-        or unique constraint on all of the referencing columns.
+        or unique constraint covering referencing columns.
 
-Package sqlitesd depicts these properties in two different ways depending on
-the ``--edge-cue`` command line option or ``edge_cue`` :class:`DiagramStyle`
+Package sqlitesd depicts these characteristics in two different ways depending
+on the ``--edge-cue`` command line option or ``edge_cue`` :class:`DiagramStyle`
 value, either ``arrow`` or ``crow``.
 
 .. _edge_illustrations:
 
-.. list-table::  The left side of each edge illustration is the toward the parent, the right toward the child
+.. list-table::  The left side of each edge illustration is toward the parent, the right toward the child
     :header-rows: 1
     :align: center
     :class: center-all
@@ -233,7 +234,7 @@ value, either ``arrow`` or ``crow``.
 
 By default, foreign key reference edges may be complex curves.  Command line
 option ``--edge-path orthogonal`` and diagram style parameter
-``edge_path="orthogonal"`` limit edge paths to horizonal and vertical line
+``edge_path="orthogonal"`` limit edge paths to horizontal and vertical line
 segments.  The first registration schema diagram on the :doc:`landing page
 </index>` is rendered with free edge paths.  If we render that schema with
 
@@ -247,7 +248,7 @@ or
 .. code-block:: python
 
     from sqlitesd import schema_diagram, DiagramStyle
-    schema_diagram("../db/registration.sql",
+    schema_diagram("db/registration.sql",
         style=DiagramStyle(edge_path="orthogonal")
     ).save("registration-ortho.svg")
 
@@ -277,7 +278,7 @@ The library schema contains no declared foreign key constraints:
 
 .. code-block:: bash
 
-    python3 -m sqlitesd $DB/library.sql -o library.svg \
+    python3 -m sqlitesd db/library.sql -o library.svg \
         --add-reference "copy(book_id) references book" \
         --add-reference "copy(shelf_id) references shelf" \
         --add-reference "checkout(book_id,book_no) references copy"
@@ -287,7 +288,7 @@ or
 .. code-block:: python
 
     from sqlitesd import schema_diagram, Reference
-    dot2 = schema_diagram('../db/library.sql', additional_refs=[
+    dot2 = schema_diagram('db/library.sql', additional_refs=[
         Reference('copy',['book_id'],'book'),
         Reference('copy',['shelf_id'],'shelf'),
         Reference('checkout',['book_id','book_no'],'copy'),
@@ -308,7 +309,7 @@ Stylesheets
 Through the API, applications can use :class:`Style` subclasses to control
 fonts, colors, borders, backgrounds, and many other visual properties of the
 the diagram.  The default values of those properties are determined by a
-:class:`Stylesheet`, a collection of default styles.  While most visual
+:class:`Stylesheet`, a collection of style defaults.  While most visual
 properties are not directly assignable through the command line, the stylesheet
 can be specified through option ``--stylesheet``.
 
@@ -368,7 +369,7 @@ backgrounds to ``light`` and ``dark``.  All are illustrated below.
             :alt: dark:onyx stylesheet
 
 
-Here we use the ``dark:coal`` stylesheet with ``orthogonal`` edges paths and
+Here we use the ``dark:coal`` stylesheet with ``orthogonal`` edge paths and
 ``crow`` edge cues.
 
 .. code-block:: bash
@@ -384,13 +385,13 @@ or
     from sqlitesd import schema_diagram, DiagramStyle
     from sqlitesd.stylesheets import dark_coal
 
-    dot = schema_diagram("db/irrigation.sql", stylesheet=dark_onyx,
+    dot = schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
         style=DiagramStyle(edge_path="orthogonal", edge_cue="crow", pad=0.3)
     ).save("irrigation.svg")
 
 .. image:: _static/diagrams/ss-irrigation.svg
     :align: center
-    :alt: Irrigation with dark:onyx stylesheet
+    :alt: Irrigation with dark:coal stylesheet
 
 |br|
 
@@ -399,7 +400,7 @@ Groups
 
 Tables in a diagram can be placed in groups to improve layout or call attention
 to a logical connection between tables.  There are three kinds of groups:
-clusters, subschemas, and samerank groups.  In the API, these groups are formed
+clusters, subschemas, and same-rank groups.  In the API, these groups are formed
 by creating instances of classes :class:`Cluster`, :class:`Subschema`, and
 :class:`SameRank`.  On the command line, these groups are created by specifying
 options ``--cluster``, ``--subschema``, and ``--samerank``.
@@ -505,7 +506,7 @@ nesting is created directly through class construction.  Example:
 
 .. code-block:: python
 
-    from sqlited import Subschema, Cluster, SameRank, Title, schema_diagram
+    from sqlitesd import Subschema, Cluster, SameRank, Title, schema_diagram
 
     group1 = Subschema("person", Subschema("instructor", "student"),
                        title=Title("Person"))
@@ -519,9 +520,9 @@ nesting is created directly through class construction.  Example:
     schema_diagram("db/registration.db", groups=(group1,group2,group3)
     ).save("registration.svg")
 
-Below we use the API to create a dotted border around the tables `emitter` and
-`drip`.  We can't do that on the command line because there are no cluster
-styling command line options.
+Below we use the API to create a dotted border around the tables ``emitter``
+and ``drip``.  We can't do that on the command line because there are no
+cluster styling command line options.
 
 .. code-block:: python
 
@@ -588,20 +589,20 @@ label, and each foreign key reference is a graph edge from parent node to child
 node.  Clusters and subschemas are Graphviz cluster subgraphs, while SameRank
 groups are subgraphs with the graph attribute ``rank=same``.
 
-The graph given to Graphviz as input can be seen by writing to a file with
+The graph given to Graphviz as input can be seen by writing to a file with a
 ``.gv`` extension from the command line or printing the string representation of
 the :func:`schema_diagram` return value.
 
 .. code-block:: bash
 
-    python3 -m sqlitesd db/registration.sql -o registration.gv \
+    python3 -m sqlitesd db/irrigation.sql -o irrigation.gv \
         --subschema zone,emitter,drip
 
 or
 
 .. code-block:: python
 
-    print(schema_diagram("../db/irrigation.sql",
+    print(schema_diagram("db/irrigation.sql",
             groups=[Subschema("zone","emitter","drip")]))
 
 .. code-block:: graphviz
@@ -650,6 +651,11 @@ image output formats are determined by the Graphviz installation.  Fortunately,
 those formats nearly always include SVG, PNG, and PDF, with SVG being
 universally available.
 
+.. _returned_dot_object:
+
+The Returned Dot Object
+~~~~~~~~~~~~~~~~~~~~~~~
+
 As mentioned on the landing page, :func:`schema_diagram` returns a gvdot `Dot
 <https://gvdot.readthedocs.io/en/latest/reference.html#gvdot.Dot>`__ object.
 The most useful methods on that returned object are
@@ -687,9 +693,9 @@ used to develop the examples in this document contains a cell similar to
 .. code-block:: python
 
     from sqlitesd import schema_diagram, DiagramStyle
-    from sqlitesd.stylesheets import dark_onyx
+    from sqlitesd.stylesheets import dark_coal
 
-    dot = schema_diagram("../db/irrigation.sql", stylesheet=dark_coal,
+    dot = schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
         groups=[ Subschema("zone", "emitter", "drip", title=Title("Per Site")),
                  SameRank("site", "model") ],
         style=DiagramStyle(edge_path="orthogonal", edge_cue="crow", pad=0.3))

@@ -24,16 +24,30 @@ type RankDir     = Literal['TB','LR','BT','RL']
 type ColumnSpec  = Literal['all','keys','refkeys','primarykeys','none']
 type EdgePath    = Literal['free','orthogonal']
 type EdgeCue     = Literal['arrow','crow']
+type Pad         = float | tuple[float,float]
 
 
 class Style(ABC):
+    """
+    A style is a set of presentation property values giving an application
+    control of fonts, colors, borders, margins, padding and other visual
+    aspects of a diagram.
+
+    There are :class:`Style` subclasses specific to titles, clusters,
+    subschemas, and the diagram itself.  The first initializer argument of each
+    subclass is ``base``, an optional style of the same type from which the
+    constructed style inherits.
+
+    The default value of a style property is taken from the diagram's
+    :class:`Stylesheet` when the diagram is constructed.
+    """
 
     def _inherit(self, base) -> None:
         for name, value in base.__dict__.items():
             if not hasattr(self, name):
                 setattr(self, name, value)
 
-    def replace(self, style:Self|None) -> Self:
+    def _replace(self, style:Self|None) -> Self:
         if style is None:
             return self
         result = copy(self)
@@ -151,7 +165,7 @@ class DiagramStyle(Style):
     _edge_cue          : EdgeCue
     _edge_width        : float
     _edge_color        : str
-    _pad               : float|tuple[float,float]
+    _pad               : Pad
 
     def __init__(self, base:DiagramStyle|None=None, *,
             rankdir          : RankDir|None     = None,
@@ -265,6 +279,31 @@ class DiagramStyle(Style):
 
 @dataclass(eq=False, slots=True, frozen=True)
 class Stylesheet:
+    """
+    A collection of style defaults.
+
+    Stylesheet styles define values for every style property.  When
+    :func:`schema_diagram` requires a property value for an element, it takes
+    it from a stylesheet if no corresponding style was given that provides a
+    value for the property.
+
+    :param diagram_title_style: Diagram title defaults.
+
+    :param cluster_title_style: :class:`Cluster` title defaults.
+
+    :param subschema_title_style: :class:`Subschema` title defaults.
+
+    :param cluster_style: :class:`Cluster` style defaults.
+
+    :param subschema_style: :class:`Subschema` style defaults.
+
+    :param subschema_colors: A palette of colors used for default
+        :class:`Subschema` background colors.  :func:`schema_diagram` rotates
+        through these colors as it adds subschemas without defined backgrounds
+        to a diagram.
+
+    :param diagram_style: Diagram style defaults.
+    """
     diagram_title_style   : TitleStyle
     cluster_title_style   : TitleStyle
     subschema_title_style : TitleStyle

@@ -41,8 +41,8 @@ right we can run
     :alt: Readme Example 1
 
 The ``--cluster`` option directed sqlitesd to place the listed tables close
-together in the diagram.  Clusters are one kind of sqlitesd group.  Another are
-subschemas.
+together in the diagram.  Clusters are one kind of sqlitesd group.  Subschemas
+are another.
 
 .. code-block:: bash
 
