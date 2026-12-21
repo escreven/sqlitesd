@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 0.2.1 - 2026-12-21
+
+## Added
+- Documentation link in pyproject.toml.
+
 ## 0.2.0 - 2026-12-21
 
 ## Added
