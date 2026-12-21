@@ -137,6 +137,8 @@ Package sqlitesd depicts these properties in two different ways depending on
 the ``--edge-cue`` command line option or ``edge_cue`` :class:`DiagramStyle`
 value, either ``arrow`` or ``crow``.
 
+.. _edge_illustrations:
+
 .. list-table::  The left side of each edge illustration is the toward the parent, the right toward the child
     :header-rows: 1
     :align: center
@@ -297,6 +299,8 @@ or
     :alt: Library schema with foreign key edges
 
 |br|
+
+.. _stylesheets:
 
 Stylesheets
 -----------
