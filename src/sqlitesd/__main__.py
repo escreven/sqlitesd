@@ -277,23 +277,25 @@ class _HelpFormatter(argparse.RawDescriptionHelpFormatter):
 #
 
 _EPILOGUE="""
+`TITLE` can be any string.  If it consists of text separated by newlines, those
+text items will be on separate lines in the diagram.
+
+`LOCATION` is either t or b meaning top or bottom.  The default is t (top).
+
 `TABLES` is a string consisting of a comma-separated list of table names
 including optional whitespace.  Any table name (or `REFERENCE` column name)
 with embedded spaces or commas (or parentheses in the case of a `REFERENCE`)
 must be quoted with double quotes, backticks, or square brackets as per the
 SQLite SQL syntax.  Examples:
 
-    --tables 'order, "order lines"'
-    --add-reference '"order lines" (order_id) references order'
+    --tables 'order, "order line"'
+    --add-reference '"order line" (order_id) references order'
 
-`TITLE` can be any string.  If it consists of text separated by newlines, those
-text items will be on separate lines in the diagram.
-
-`LOCATION` is either t or b meaning top or bottom.  The default is t (top).
-
-Tables can be part of more than one group, but only in a strict hierarchy. So,
-'--samerank b,c' is compatible with '--subschema a,b,c', but '--samerank c,d'
-is not.
+Groups can be nested, with group membership determining the group hierarchy.
+The group hierarchy is strict: a group must disjoint from, a subset of, or a
+superset of every other group.  So, '--samerank b,c' is compatible with
+'--subschema a,b,c', but '--samerank c,d' is not.  Duplicate groups of the same
+kind are not allowed.
 """
 
 def _pad(text:str) -> float|tuple[float, float]:
@@ -351,8 +353,7 @@ def _parser() -> argparse.ArgumentParser:
 
     style.add_argument('-e', '--stylesheet', type=_stylesheet, default=light,
         metavar='STYLESHEET',
-        help="A collection of constituent styles with an optional"
-             "background, one of "
+        help="Select a stylesheet, one of "
              f"{', '.join(ssnames)}. The background is transparent "
              ' if no background component is included. '
              'The default is "light".')
@@ -375,7 +376,8 @@ def _parser() -> argparse.ArgumentParser:
         choices=('arrow','crow'),
         help="Foreign key edge parent/child cue. By default, arrowheads on "
              "the parent side indicate reference direction. Choice crow "
-             "uses a traditional crow's foot on the child side instead.")
+             "uses a traditional crow's foot or cross bar on the child side "
+             "instead.")
 
     style.add_argument('-x', '--show-indexed', action='store_true',
         help="Mark indexed columns.")
@@ -393,17 +395,19 @@ def _parser() -> argparse.ArgumentParser:
     adorn.add_argument('-t', '--title', nargs='+', action=_Adornment,
         metavar='TITLE [LOCATION]', help="Include a diagram title.")
 
-    adorn.add_argument('-s', '--subschema', nargs='+', action=_Adornment,
+    groups = parser.add_argument_group("groups")
+
+    groups.add_argument('-s', '--subschema', nargs='+', action=_Adornment,
         metavar='TABLES [TITLE [LOCATION]]',
         help="Place tables together in an optionally titled shaded area.  "
              "This option can be repeated to specify multiple "
              "subschemas.")
 
-    adorn.add_argument('-c', '--cluster', action=_Adornment, metavar='TABLES',
+    groups.add_argument('-c', '--cluster', action=_Adornment, metavar='TABLES',
         help="Place tables together in the diagram. This option can be "
              "repeated to specify multiple clusters.")
 
-    adorn.add_argument('-k', '--samerank', action=_Adornment, metavar='TABLES',
+    groups.add_argument('-k', '--samerank', action=_Adornment, metavar='TABLES',
         help="Place tables on the same rank.  This option can be repeated "
              "to specify multiple same-rank layout constraints.")
 
@@ -418,8 +422,8 @@ def _parser() -> argparse.ArgumentParser:
 
     content.add_argument('-r', '--add-reference', action='append',
         type=_reference, metavar='REFERENCE',
-        help="Add a '<table>(<column> [, <column>]...) REFERENCES <table>' "
-             "foreign-key reference to the schema.  This option can be "
+        help="Add a 'child_table(column [, column]...) REFERENCES parent_table'"
+             "foreign key reference to the diagram.  This option can be "
              "repeated to add more than one reference.")
 
     return parser
