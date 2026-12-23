@@ -89,7 +89,7 @@ The Python code below is equivalent to the commands above.
 
 The sqlitesd API enables finer control over the appearance of the generated
 diagram, allowing applications to specify fonts, colors, and borders, as well
-as styling titles and clusters:
+as style titles and clusters:
 
 .. code-block:: python
 
@@ -111,7 +111,7 @@ as styling titles and clusters:
         edge_color=chalk, edge_width=1, border_color=chalk,
         tablename_face=face, tablename_color=chalk,
         tablename_bgcolor="transparent", tablename_size=16,
-        detail_face=face, detail_bgcolor="transparent",
+        tableinfo_face=face, tableinfo_bgcolor="transparent",
         colname_size=11, colname_color=chalk)
 
     cluster = Cluster("instructor", "student",

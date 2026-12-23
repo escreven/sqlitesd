@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from curses.ascii import isspace
 import re
 import sys
 import sqlite3
@@ -21,9 +22,13 @@ __all__ = ()
 # command line.
 #
 
-_NAME = re.compile(r'"(?:[^"]|"")*"|`(?:[^`]|``)*`|\[[^\]]*\]|[^\s,()"`\[\]]+')
+_IDENTIFIER = re.compile(
+    r'[_a-zA-Z\u0080-\U0010ffff][_a-zA-Z$0-9\u0080-\U0010ffff]*|'
+    r'(?:".*?")+|'
+    r'(?:`.*?`)+|'
+    r'\[.*?\]', re.DOTALL)
 
-class _Names:
+class _Scanner:
     text : str
     rest : str
 
@@ -37,15 +42,24 @@ class _Names:
         self.rest = self.rest[len(token):].lstrip()
         return True
 
+    def keyword(self, keyword:str) -> bool:
+        if ((match := _IDENTIFIER.match(self.rest)) and
+            match[0].lower() == keyword
+        ):
+            self.rest = self.rest[len(keyword):].lstrip()
+            return True
+        else:
+            return False
+
     def error(self, expected:str):
         pos = len(self.text) - len(self.rest) + 1
         raise ArgumentTypeError(
             f"expected {expected} at position {pos} in {self.text!r}")
 
-    def name(self) -> str:
-        match = _NAME.match(self.rest)
+    def name(self, kind:str) -> str:
+        match = _IDENTIFIER.match(self.rest)
         if not match:
-            self.error("a name")
+            self.error(f"a {kind} name")
         name = match[0]
         quote = name[0]
         if quote == '[':
@@ -53,49 +67,49 @@ class _Names:
         elif quote in '"`':
             name = name[1:-1].replace(quote * 2, quote)
         if not name:
-            self.error("a nonempty name")
+            self.error(f"a non-empty {kind} name")
         self.rest = self.rest[match.end():].lstrip()
         return name
 
-    def names(self) -> list[str]:
-        result = [self.name()]
-        while self.consume(','):
-            result.append(self.name())
-        return result
+#
+# Parse a non-empty comma separated list of names.
+#
 
+def _names(scanner:_Scanner, kind:str) -> list[str]:
+    result = [ scanner.name(kind) ]
+    while scanner.consume(','):
+        result.append(scanner.name(kind))
+    return result
 
 #
-# Return a list of table names given comman separated list including
-# whitespace.  _Names takes of stripping out whitespace and unquoting names.
+# Parse a --tables argument.
 #
 
 def _tables(text:str) -> list[str]:
-    parser = _Names(text)
-    tables = parser.names()
-    if parser.rest:
-        parser.error("a comma or the end of the table list")
-    return tables
-
+    scanner = _Scanner(text)
+    result = _names(scanner,"table")
+    if scanner.rest:
+        scanner.error("a comma or the end of the table list")
+    return result
 
 #
-# Parse a reference string into a reference object.
+# Parse an --add-reference argument.
 #
 
 def _reference(text:str) -> Reference:
-    parser = _Names(text)
-    source = parser.name()
-    if not parser.consume('('):
-        parser.error("'(' after the source table")
-    columns = parser.names()
-    if not parser.consume(')'):
-        parser.error("',' or ')' after a column")
-    keyword = re.match(r'references(?![\w$])', parser.rest, re.I)
-    if keyword:
-        parser.consume(keyword[0])
-    target = parser.name()
-    if parser.rest:
-        parser.error("the end of the reference")
-    return Reference(source, columns, target)
+    scanner = _Scanner(text)
+    child_table = scanner.name("table")
+    if not scanner.consume('('):
+        scanner.error("'(' after the child table")
+    columns = _names(scanner,"column")
+    if not scanner.consume(')'):
+        scanner.error("',' or ')' after a column")
+    if not scanner.keyword("references"):
+        scanner.error("REFERENCES keyword")
+    parent_table = scanner.name("table")
+    if scanner.rest:
+        scanner.error("the end of the reference")
+    return Reference(child_table, columns, parent_table)
 
 
 #
@@ -283,10 +297,11 @@ text items will be on separate lines in the diagram.
 `LOCATION` is either t or b, meaning top or bottom.  The default is t (top).
 
 `TABLES` is a string consisting of a comma-separated list of table names
-including optional whitespace.  Any table name (or `REFERENCE` column name)
-with embedded spaces or commas (or parentheses in the case of a `REFERENCE`)
-must be quoted with double quotes, backticks, or square brackets as per the
-SQLite SQL syntax.  Examples:
+including optional whitespace.
+
+Table and column names in `TABLES` or `REFERENCE` arguments are SQLite
+identifiers, including identifiers surrounded by double quotes, backticks, or
+square brackets.  Examples:
 
     --tables 'order, "order line"'
     --add-reference '"order line" (order_id) references order'
@@ -295,7 +310,7 @@ Groups can be nested, with group membership determining the group hierarchy.
 The group hierarchy is strict: a group must be disjoint from, a subset of, or a
 superset of every other group.  So, '--samerank b,c' is compatible with
 '--subschema a,b,c', but '--samerank c,d' is not.  Duplicate groups of the same
-kind are not allowed.  Samerank groups may not contain other groups.
+kind are not allowed.  Same-rank groups may not contain other groups.
 """
 
 def _pad(text:str) -> float|tuple[float, float]:
@@ -382,11 +397,14 @@ def _parser() -> argparse.ArgumentParser:
         help="Mark indexed columns.")
 
     style.add_argument('-u', '--full-indicia', action='store_true',
-        help="Show all applicable key tags and value traits.")
+        help="Show additional key tags and value traits.")
 
     style.add_argument('-m', '--pad', type=_pad, metavar='X[,Y]',
         help="Empty space surrounding all diagram elements measured in "
-             "inches. Specify one value or a horizontal,vertical pair. "
+             "inches. If given as one value, that number specifies "
+             "padding on all sides.  If given as a pair, the first number "
+             "specifies padding on the left and right sides, while "
+             "second specifies padding on the top and bottom. "
              "The default is 0.0555 (four points).")
 
     adorn = parser.add_argument_group("adornments")
@@ -422,7 +440,7 @@ def _parser() -> argparse.ArgumentParser:
     content.add_argument('-r', '--add-reference', action='append',
         type=_reference, metavar='REFERENCE',
         help="Add a "
-             "'child_table(column [, column]...) [REFERENCES] parent_table' "
+             "'child_table (column [, column]...) REFERENCES parent_table' "
              "foreign key reference to the diagram.  This option can be "
              "repeated to add more than one reference.")
 

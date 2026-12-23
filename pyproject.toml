@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sqlitesd"
-version = "0.2.1"
+version = "0.2.2dev1"
 description = "Generate SQLite schema diagrams."
 readme = "README.md"
 authors = [{ name = "Edward Screven" }]

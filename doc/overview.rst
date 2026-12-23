@@ -42,6 +42,8 @@ and
     from sqlitesd import schema_diagram
     schema_diagram("db/irrigation.sql", tables=["zone", "emitter"]).save("tables1.svg")
 
+.. _indicators:
+
 By default, sqlitesd displays four fields for each table column: a key tag, the
 column name, the column type, and a value trait.  There are three key tags
 
@@ -60,8 +62,9 @@ column name, the column type, and a value trait.  There are three key tags
         foreign keys.
     * - **U**
       - The column is part of a UNIQUE constraint or is a unique index column.
-        The column itself may not be solely unique, since the constraint or
-        index may be composite, or the index may be partial.
+        Values might not be unique within any particular **U** tagged column
+        since the constraint or index may be composite, or the index may be
+        partial.
 
 and four value traits.
 
@@ -82,10 +85,12 @@ and four value traits.
     * - **?**
       - The column permits NULL values.
 
-Normally, sqlitesd includes at most one key tag and one trait per column, the
-first that appears in the tables above.  To include every indicator that is
-applicable, use the ``--full-indicia`` command line option or the
-``full_indicia=True`` :class:`DiagramStyle` parameter.
+Normally, sqlitesd includes at most one key tag and one value trait per column,
+the first that appears in the tables above.  To show additional tags and
+traits, use the ``--full-indicia`` command line option or the
+``full_indicia=True`` :class:`DiagramStyle` parameter.  (Even with full
+indicia, **U** tags are not shown for primary key columns, since primary keys
+are always unique.)
 
 .. code-block:: bash
 
@@ -103,10 +108,10 @@ applicable, use the ``--full-indicia`` command line option or the
     :align: center
     :alt: Two example tables
 
-|BR| Above we also enabled the ``show-indexed``/``show_indexed`` option.  That
-displayed a fifth column field, a marker indicating the column is part of an
-index, either implicitly created because of a primary key or unique constraint
-declaration, or explicitly created by a "CREATE INDEX" statement.
+|BR| Above we also enabled the ``--show-indexed``/``show_indexed`` option.
+That displayed a fifth column field, a marker indicating the column is part of
+an index, either implicitly created because of a primary key or unique
+constraint declaration, or explicitly created by a "CREATE INDEX" statement.
 
 
 Foreign Key References
@@ -260,21 +265,21 @@ we get
 
 |br|
 
-Additional References
-~~~~~~~~~~~~~~~~~~~~~
+Adding References
+~~~~~~~~~~~~~~~~~
 
 Sometimes applications programmatically enforce foreign key constraints that
 are not declared.  Those references can be added to a diagram through the
 command line or API.
 
-The library schema contains no declared foreign key constraints:
+The library schema contains no declared foreign key references:
 
 .. image:: _static/diagrams/ref-addl-1.*
     :align: center
     :width: 91%
     :alt: Library schema with no foreign key edges
 
-|BR| We can add the implicit constraints with
+|BR| We can add references for the implicit constraints with
 
 .. code-block:: bash
 
@@ -288,7 +293,7 @@ or
 .. code-block:: python
 
     from sqlitesd import schema_diagram, Reference
-    dot2 = schema_diagram('db/library.sql', additional_refs=[
+    schema_diagram('db/library.sql', additional_refs=[
         Reference('copy',['book_id'],'book'),
         Reference('copy',['shelf_id'],'shelf'),
         Reference('checkout',['book_id','book_no'],'copy'),
@@ -307,7 +312,7 @@ Stylesheets
 -----------
 
 Through the API, applications can use :class:`Style` subclasses to control
-fonts, colors, borders, backgrounds, and many other visual properties of the
+fonts, colors, borders, backgrounds, and many other visual properties of
 the diagram.  The default values of those properties are determined by a
 :class:`Stylesheet`, a collection of style defaults.  While most visual
 properties are not directly assignable through the command line, the stylesheet
@@ -385,7 +390,7 @@ or
     from sqlitesd import schema_diagram, DiagramStyle
     from sqlitesd.stylesheets import dark_coal
 
-    dot = schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
+    schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
         style=DiagramStyle(edge_path="orthogonal", edge_cue="crow", pad=0.3)
     ).save("irrigation.svg")
 
@@ -438,8 +443,8 @@ Subschemas
 ~~~~~~~~~~
 
 Subschemas are similar to clusters, except they have default styling
-highlighting the area containing them in the diagram.  Subschemas have optional
-titles.
+highlighting the area containing them in the diagram.  Subschemas also have
+optional titles.
 
 .. code-block:: bash
 
@@ -465,10 +470,10 @@ or
 
 |br|
 
-SameRank
-~~~~~~~~
+Same-rank Groups
+~~~~~~~~~~~~~~~~
 
-SameRank groups impose layout constraints that cause tables to be placed on the
+Same-rank groups impose layout constraints that cause tables to be placed on the
 same rank.  The default layout direction is left to right, so by default ranks
 are actually columns in the layout.
 
@@ -501,7 +506,7 @@ Nested Groups
 ~~~~~~~~~~~~~
 
 Groups can be nested.  Cluster and subschema members can either be tables or
-other groups.  SameRank group members may only be tables.  In the API, that
+other groups.  Same-rank group members may only be tables.  In the API, that
 nesting is created directly through class construction.  Example:
 
 .. code-block:: python
@@ -571,12 +576,12 @@ views with those names.  If such a table or view is defined in the main or temp
 schema of a SQLite database, sqlitesd cannot load a schema from or through that
 database.
 
-Package sqlitesd assumes that if there is a unique index covering the
-referencing columns of a foreign key, the maximum number of child rows is one.
-This is not necessarily true.  For example, if a uniquely constrained
-referencing column has type ``TEXT`` while the referenced column has type
-``INTEGER``, distinct referencing values ``'12'`` and ``'012'`` both refer to
-the same parent row key ``12``.
+Package sqlitesd assumes that if there is a unique index covering referencing
+columns of a foreign key, the maximum number of child rows is one.  This is not
+necessarily true.  For example, if a uniquely constrained referencing column
+has type ``TEXT`` while the referenced column has type ``INTEGER``, distinct
+referencing values ``'12'`` and ``'012'`` both refer to the same parent row key
+``12``.
 
 
 Relationship to Graphviz
@@ -584,10 +589,10 @@ Relationship to Graphviz
 
 Package sqlitesd uses `gvdot <https://gvdot.readthedocs.io/en/latest/>`__ to
 construct a graph for rendering by `Graphviz <https://graphviz.org/>`__.  Each
-table in the diagram is a graph node with a Graphviz HTML table as its
-label, and each foreign key reference is a graph edge from parent node to child
-node.  Clusters and subschemas are Graphviz cluster subgraphs, while SameRank
-groups are subgraphs with the graph attribute ``rank=same``.
+table in the diagram is a graph node with a Graphviz HTML table as its label,
+and each foreign key reference is a graph edge from parent node to child node.
+Clusters and subschemas are Graphviz cluster subgraphs, while same-rank groups
+are subgraphs with the graph attribute ``rank=same``.
 
 The graph given to Graphviz as input can be seen by writing to a file with a
 ``.gv`` extension from the command line or printing the string representation of
@@ -602,6 +607,7 @@ or
 
 .. code-block:: python
 
+    from sqlitesd import schema_diagram, Subschema
     print(schema_diagram("db/irrigation.sql",
             groups=[Subschema("zone","emitter","drip")]))
 
@@ -645,7 +651,7 @@ The lines including the node labels have been truncated because of their length.
 
 Because Graphviz is responsible for rendering the diagram, the fonts and colors
 used to style the diagram and the units of measure for padding, border widths,
-and other sizes are determined by what Graphviz supports.  In the case fonts,
+and other sizes are determined by what Graphviz supports.  In the case of fonts,
 that is Graphviz installation dependent.  Similarly, the available diagram
 image output formats are determined by the Graphviz installation.  Fortunately,
 those formats nearly always include SVG, PNG, and PDF, with SVG being
@@ -658,7 +664,7 @@ The Returned Dot Object
 
 As mentioned on the landing page, :func:`schema_diagram` returns a gvdot `Dot
 <https://gvdot.readthedocs.io/en/latest/reference.html#gvdot.Dot>`__ object.
-The most useful methods on that returned object are
+Methods on that returned object include
 
 .. list-table::
     :header-rows: 1
@@ -692,7 +698,7 @@ used to develop the examples in this document contains a cell similar to
 
 .. code-block:: python
 
-    from sqlitesd import schema_diagram, DiagramStyle
+    from sqlitesd import schema_diagram, DiagramStyle, Subschema, SameRank,     Title
     from sqlitesd.stylesheets import dark_coal
 
     dot = schema_diagram("db/irrigation.sql", stylesheet=dark_coal,

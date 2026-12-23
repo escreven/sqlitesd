@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 from abc import ABC, abstractmethod
 from collections.abc import Iterable
+from typing import Literal
 
 from gvdot import Block, Dot, Markup
 from gvdot.markup import BR, HR, TD, TR, Bold, Entity, Font, Italic, Overline
@@ -11,7 +12,7 @@ from gvdot.markup import Table as HtmlTable
 
 from ._schema import Source, _ForeignKey, _Schema, _Table, _fold_name
 from ._schema import _load_schema
-from ._style import Stylesheet, ClusterStyle, DiagramStyle, Location
+from ._style import Stylesheet, ClusterStyle, DiagramStyle
 from ._style import SubschemaStyle, TitleStyle
 from ._util import _check, _check_choice, _check_iter, _check_str
 from .stylesheets import light
@@ -79,6 +80,12 @@ class Title:
                     face=style._face, point_size=style._size)
 
 
+type Location = Literal['t','b']
+"""
+Where to place a title with respect to its container, either 't' (top) or 'b'
+(bottom).
+"""
+
 class Group(ABC):
     """
     A collection of tables used to improve layout or call attention to a
@@ -145,8 +152,8 @@ class _GroupContext:
 class Cluster(Group):
     """
     A group whose members are placed together.  By default, a cluster has no
-    visible manifestation other than effect it has on the diagram layout, but
-    it can be given a title, a border, and a background color.
+    visible manifestation other than the effect it has on the diagram layout,
+    but it can be given a title, a border, and a background color.
 
     :param members: Table names and nested groups.
 
@@ -226,12 +233,12 @@ class Subschema(Group):
 
         style = cx.stylesheet.subschema_style._replace(self._style)
 
-        if hasattr(style,"_bgcolor"):
-            bgcolor = style._bgcolor
-        else:
+        if style._bgcolor is None:
             colors = cx.subschema_colors
             bgcolor = colors[cx.subschema_index % len(colors)]
             cx.subschema_index += 1
+        else:
+            bgcolor = style._bgcolor
 
         block.graph(cluster=True, peripheries=1, style="rounded",
                     penwidth=0, margin=20.0, bgcolor=bgcolor)
@@ -342,12 +349,12 @@ def _table_markup(table:_Table, style:DiagramStyle) -> Markup:
     tablename_size    = style._tablename_size
     tablename_color   = style._tablename_color
     tablename_bgcolor = style._tablename_bgcolor
-    detail_face       = style._detail_face
-    detail_bgcolor    = style._detail_bgcolor
+    tableinfo_face    = style._tableinfo_face
+    tableinfo_bgcolor = style._tableinfo_bgcolor
     colname_size      = style._colname_size
     colname_color     = style._colname_color
-    type_size         = style._type_size
-    type_color        = style._type_color
+    coltype_face      = style._coltype_face
+    coltype_color     = style._coltype_color
     indicator_size    = style._indicator_size
     pk_color          = style._pk_color
     fk_color          = style._fk_color
@@ -359,7 +366,7 @@ def _table_markup(table:_Table, style:DiagramStyle) -> Markup:
 
     html_table = HtmlTable(
         cellspacing=0, cellborder=0, border=border_width, color=border_color,
-        bgcolor=tablename_bgcolor if column_spec == 'none' else detail_bgcolor)
+        bgcolor=tablename_bgcolor if column_spec == 'none' else tableinfo_bgcolor)
 
     html_table.add(TR(
         TD(Font(table.name, point_size=tablename_size,
@@ -422,13 +429,14 @@ def _table_markup(table:_Table, style:DiagramStyle) -> Markup:
         tr.add(
             TD(tag, align="left"),
             TD(Font(col.name + " ", point_size=colname_size), align="left"),
-            TD(Font(coltype, point_size=type_size, color=type_color),
-            align="left"),
+            TD(Font(coltype, face=coltype_face, point_size=8,
+                    color=coltype_color),
+               align="left"),
             TD(trait, align="left"))
 
         html_table.add(tr)
 
-    return Font(html_table, face=detail_face, color=colname_color)
+    return Font(html_table, face=tableinfo_face, color=colname_color)
 
 
 _base_theme = Dot()
@@ -450,7 +458,6 @@ _crow_theme.edge_role("optional", arrowtail="odot")
 _crow_theme.edge_role("maxone", arrowhead="nonetee")
 _crow_theme.edge_role("maxstar", arrowhead="crow")
 
-
 def schema_diagram(source:Source, *,
                    title:Title|None=None,
                    groups:Iterable[Group]|None=None,
@@ -466,7 +473,8 @@ def schema_diagram(source:Source, *,
 
     :param title: An optional diagram title.
 
-    :param groups: Optional table groups.
+    :param groups: Possible nested groups of tables.  Groups affect layout and
+        some types of groups may be styled.  By default, there are no groups.
 
     :param tables: Tables to include in the diagram.  By default, all tables
         are included.  While all tables in groups must exist in the schema, it
@@ -475,13 +483,30 @@ def schema_diagram(source:Source, *,
 
     :param style: Optional styling for the diagram.
 
-    :param stylesheet: A collection of style defaults.  The default stylesheet
-        is ``light``.
+    :param stylesheet: A collection of style defaults.  The default is the
+        predefined stylesheet ``light``.
 
     :param additional_refs: Additional foreign key references to add to the
         diagram.
 
     :return: A gvdot :class:`~gvdot.Dot` object.
+
+    :raises ValueError: An argument is invalid, a ``source`` schema does not
+        exist, a table in ``tables`` does not exist, or a table belongs to
+        multiple groups.
+
+    :raises TypeError: A non-iterable is supplied for ``groups``,
+        ``tables``, or ``additional_refs``.
+
+    :raises OSError: A SQL script cannot be opened or read.
+
+    :raises ScriptError: A DDL statement in a SQL script fails.
+
+    :raises sqlite3.Error: SQLite cannot open the database or read its schema.
+
+    :raises RuntimeError: A foreign key defined in the loaded schema refers to
+        a missing table, or an additional reference names a missing table or
+        column.
     """
 
     if not stylesheet:

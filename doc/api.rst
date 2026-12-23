@@ -30,7 +30,7 @@ Adornments
 .. autoclass:: Title
     :members:
 
-.. autotype:: sqlitesd.Location
+.. autotype:: sqlitesd._diagram.Location
 
 Groups
 ------
@@ -77,10 +77,10 @@ Styles
       - str
       - Text color of the title
     * - **decoration**
-      - :type:`~sqlitesd.Decoration`
+      - :type:`~sqlitesd._style.Decoration`
       - Text decoration of the title
     * - **align**
-      - :type:`~sqlitesd.Align`
+      - :type:`~sqlitesd._style.Align`
       - Alignment of lines in a multiline text title
 
 .. autoclass:: ClusterStyle
@@ -97,7 +97,7 @@ Styles
       - str
       - Background color of the cluster
     * - **border_style**
-      - :type:`~sqlitesd.BorderStyle`
+      - :type:`~sqlitesd._style.BorderStyle`
       - Style of the cluster border
     * - **border_width**
       - float
@@ -134,19 +134,19 @@ Styles
     :width: 90%
 
     * - **rankdir**
-      - :type:`~sqlitesd.RankDir`
+      - :type:`~sqlitesd._style.RankDir`
       - Layout direction from parent tables toward child tables
     * - **separation**
       - float
-      - Minimum separation between tables on a rank and between ranks in inches
+      - Minimum horizontal and vertical separation between tables in inches
     * - **show_indexed**
       - bool
       - Whether to mark indexed columns
     * - **full_indicia**
       - bool
-      - Whether to show all applicable key tags and value traits
+      - Whether to show additional key tags and value traits
     * - **column_spec**
-      - :type:`~sqlitesd.ColumnSpec`
+      - :type:`~sqlitesd._style.ColumnSpec`
       - Which table columns to show
     * - **bgcolor**
       - str
@@ -169,22 +169,22 @@ Styles
     * - **tablename_bgcolor**
       - str
       - Background color of table name rows
-    * - **detail_face**
+    * - **tableinfo_face**
       - str
-      - Font face of table column details
-    * - **detail_bgcolor**
+      - Font face of table information details
+    * - **tableinfo_bgcolor**
       - str
-      - Background color of table column detail rows
+      - Background color of table information area
     * - **colname_size**
       - int
       - Font size of column names in points
     * - **colname_color**
       - str
       - Default text color of table column details, including column names
-    * - **type_size**
-      - int
-      - Font size of column types in points
-    * - **type_color**
+    * - **coltype_face**
+      - str
+      - Font face of column types
+    * - **coltype_color**
       - str
       - Text color of column types
     * - **indicator_size**
@@ -212,10 +212,10 @@ Styles
       - str
       - Color of ROWID alias traits (R)
     * - **edge_path**
-      - :type:`~sqlitesd.EdgePath`
+      - :type:`~sqlitesd._style.EdgePath`
       - Routing of foreign key edges
     * - **edge_cue**
-      - :type:`~sqlitesd.EdgeCue`
+      - :type:`~sqlitesd._style.EdgeCue`
       - Notation used at the ends of foreign key edges
     * - **edge_width**
       - float
@@ -224,24 +224,26 @@ Styles
       - str
       - Color of foreign key edges
     * - **pad**
-      - :type:`~sqlitesd.Pad`
+      - :type:`~sqlitesd._style.Pad`
       - Horizontal and vertical padding around the diagram in inches
 
 
-Property Value Types
-~~~~~~~~~~~~~~~~~~~~
+Value Types
+~~~~~~~~~~~
 
 Types that are used for style property values.
 
-.. autotype:: sqlitesd.Decoration
-.. autotype:: sqlitesd.Align
-.. autotype:: sqlitesd.BorderStyle
-.. autotype:: sqlitesd.RankDir
-.. autotype:: sqlitesd.ColumnSpec
-.. autotype:: sqlitesd.EdgePath
-.. autotype:: sqlitesd.EdgeCue
-.. autotype:: sqlitesd.Pad
+.. autotype:: sqlitesd._style.Decoration
+.. autotype:: sqlitesd._style.Align
+.. autotype:: sqlitesd._style.BorderStyle
+.. autotype:: sqlitesd._style.RankDir
+.. autotype:: sqlitesd._style.ColumnSpec
+.. autotype:: sqlitesd._style.EdgePath
+.. autotype:: sqlitesd._style.EdgeCue
 
+    See the :ref:`edge illustrations <edge_illustrations>` in the Overview.
+
+.. autotype:: sqlitesd._style.Pad
 
 
 Stylesheets

@@ -121,14 +121,17 @@ Styling
 
 .. option:: -u, --full-indicia
 
-    Show all applicable key tags and value traits for each column.  By default,
-    at most one key tag and one value trait are shown per column.
+    Show additional key tags and value traits.  By default, at most one key tag
+    and one value trait are shown per column.
+
+    See the :ref:`discussion <indicators>` in the Overview.
 
 .. option:: -m X[,Y], --pad X[,Y]
 
-    Specify the empty space surrounding all diagram elements in inches.  Supply
-    either one value or two comma-separated values specifying horizontal and
-    vertical padding respectively.  The default is 0.0555 inches (four
+    Empty space surrounding all diagram elements in inches.  If given as one
+    value, that number specifies padding on all sides.  If given as a pair, the
+    first number specifies padding on the left and right sides, while second
+    specifies padding on the top and bottom.  The default is 0.0555 (four
     points).
 
 Adornments
@@ -164,9 +167,9 @@ Groups
     layout.  This option can be repeated to specify multiple same-rank groups.
 
 ``TABLES`` is a string consisting of a comma-separated list of table names
-including optional whitespace.  Any table name with embedded spaces, commas,
-parentheses, or square brackets must be quoted within the ``TABLES`` argument
-with double quotes, backticks, or square brackets as per the SQLite SQL syntax.
+including optional whitespace.  The table names are SQLite identifiers,
+including identifiers surrounded by double quotes, backticks, or square
+brackets.
 
 Examples:
 
@@ -177,7 +180,7 @@ Examples:
     python3 -m sqlitesd db/order.sql --tables 'order, "order line"'
 
 Groups can be nested, with group membership determining the group hierarchy.
-The group hierarchy is strict: a group must disjoint from, a subset of, or a
+The group hierarchy is strict: a group must be disjoint from, a subset of, or a
 superset of every other group.  So, ``--samerank b,c`` is compatible with
 ``--subschema a,b,c``, but ``--samerank c,d`` is not.  Duplicate groups of the
 same kind are not allowed, and same-rank groups cannot contain any group.
@@ -214,9 +217,11 @@ Content
 
     .. code-block:: text
 
-        child_table(column [, column]...) [REFERENCES] parent_table
+        child_table (column [, column]...) REFERENCES parent_table
 
-    The keyword ``REFERENCES`` is optional and case insensitive.
+    The table and column names are SQLite identifiers, including identifiers
+    surrounded by double quotes, backticks, or square brackets.  The keyword
+    ``REFERENCES`` is case insensitive.
 
     Example:
 
@@ -225,12 +230,6 @@ Content
         python3 -m sqlitesd db/library.sql \
             --add-reference 'copy (book_id) references book' \
             --add-reference 'checkout (book_id, book_no) references copy'
-
-    Within a ``REFERENCE``, table and column names that contain embedded
-    spaces, commas, parentheses, or square brackets must be quoted with double
-    quotes, backticks, or square brackets as per the SQLite SQL syntax.
-
-    .. code-block:: bash
 
         python3 -m sqlitesd db/order.sql \
             --add-reference '"order line" (order_id) references order'
