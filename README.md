@@ -75,7 +75,7 @@ schema_diagram("db/registration.sql", stylesheet=light_honey,
 
 The sqlitesd API enables finer control over the appearance of the generated
 diagram, allowing applications to specify fonts, colors, and borders, as well
-as styling titles and clusters:
+as style titles and clusters:
 
 ```python
 from sqlitesd import Title, TitleStyle, Cluster, ClusterStyle
@@ -96,7 +96,7 @@ diagramstyle = DiagramStyle(
     edge_color=chalk, edge_width=1, border_color=chalk,
     tablename_face=face, tablename_color=chalk,
     tablename_bgcolor="transparent", tablename_size=16,
-    detail_face=face, detail_bgcolor="transparent",
+    tableinfo_face=face, tableinfo_bgcolor="transparent",
     colname_size=11, colname_color=chalk)
 
 cluster = Cluster("instructor", "student",

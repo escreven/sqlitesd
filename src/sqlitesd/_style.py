@@ -3,6 +3,7 @@ from __future__ import annotations
 from abc import ABC
 from copy import copy
 from dataclasses import dataclass, replace
+from types import EllipsisType
 from typing import Literal, Self
 
 from ._util import (_check, _check_choice, _check_color, _check_ge_0,
@@ -12,20 +13,68 @@ from ._util import (_check, _check_choice, _check_color, _check_ge_0,
 __all__ = ()
 
 
-##############################################################################
-#                                  STYLES
-##############################################################################
+type Decoration = Literal['bold','italic','underline','overline','none']
+"""
+Formatting characteristics for titles.
+"""
 
-type Location    = Literal['t','b']
-type Decoration  = Literal['bold','italic','underline','overline','none']
-type Align       = Literal['left','center','right']
+type Align = Literal['left','center','right']
+"""
+Alignment for multi-line titles.  The group of lines is always centered with
+respect to the container, but within the group lines are left aligned, right
+aligned, or centered.
+"""
+
 type BorderStyle = Literal['solid','dashed','dotted','rounded','none']
-type RankDir     = Literal['TB','LR','BT','RL']
-type ColumnSpec  = Literal['all','keys','refkeys','primarykeys','none']
-type EdgePath    = Literal['free','orthogonal']
-type EdgeCue     = Literal['arrow','crow']
-type Pad         = float | tuple[float,float]
+"""
+Cluster border appearance and shape.  Solid, dashed, and dotted borders are
+always rectangular, while rounded borders are solid.  If the cluster has a
+visible background, the background will have the same shape as the border.
+"""
 
+type RankDir = Literal['TB','LR','BT','RL']
+"""
+Table layout direction:
+
+* ``TB`` --- Top to bottom
+* ``LR`` --- Left to right
+* ``BT`` --- Bottom to top
+* ``RL`` --- Right to left
+
+The default :class:`DiagramStyle` layout direction is ``LR``, meaning parent
+tables are usually to the left of child tables.
+"""
+
+type ColumnSpec = Literal['all','keys','refkeys','primarykeys','none']
+"""
+Which columns to show for tables:
+
+* ``all`` --- All columns (the default)
+* ``keys`` --- Columns that have **PK**, **FK**, or **U** key tags
+* ``refkeys`` --- Columns that have **PK** or **FK** key tags
+* ``primarykeys`` --- Columns that have **PK** key tags
+* ``none`` -- Show no columns; only table names appear in the diagram
+"""
+
+type EdgePath = Literal['free','orthogonal']
+"""
+The permitted shape of foreign key edges. ``free`` paths may be complex curves.
+``orthogonal`` paths consist only of horizontal and vertical line segments.
+"""
+
+type EdgeCue = Literal['arrow','crow']
+"""
+How edge endpoints are used to communicate characteristics of a foreign key
+reference.
+"""
+
+type Pad = float | tuple[float,float]
+"""
+Empty space surrounding all diagram elements in inches.  If given as one value,
+that number specifies padding on all sides.  If given as a pair, the first
+number specifies padding on the left and right sides, while second specifies
+padding on the top and bottom.
+"""
 
 class Style(ABC):
     """
@@ -40,6 +89,32 @@ class Style(ABC):
 
     The default value of a style property is taken from the diagram's
     :class:`Stylesheet` when the diagram is constructed.
+
+    Colors
+    ~~~~~~
+
+    Color values are specified as strings, which are either
+
+        * Names such as "red" or "khaki".  The set of color names available are
+          those in Graphviz's `X11 color scheme
+          <https://graphviz.org/doc/info/colors.html#x11>`_.
+
+        * Three, six, or eight digit hex literals such as "#fa7", "#31B9EF", or
+          "#55a0cf66".  Three and six digit literals specify RGB components;
+          eight digit literals specify RGBA components.
+
+    Fonts
+    ~~~~~
+
+    The set of font faces available is determined by the Graphviz installation.
+    The following conservative list is safe: "serif", "sans-serif",
+    "monospace", "Times-Roman", "Helvetica" and "Courier".
+
+    Fortunately, Graphviz supports font stacks.  So, one can write
+
+    .. code-block:: python
+
+        style = TitleStyle(face='Charter, Cambria, serif')
     """
 
     def _inherit(self, base) -> None:
@@ -120,7 +195,7 @@ class ClusterStyle(Style):
 
 class SubschemaStyle(Style):
 
-    _bgcolor : str
+    _bgcolor : str | None
 
     def __init__(self, base:SubschemaStyle|None=None, *,
             bgcolor : str|None = None):
@@ -147,12 +222,12 @@ class DiagramStyle(Style):
     _tablename_size    : int
     _tablename_color   : str
     _tablename_bgcolor : str
-    _detail_face       : str
-    _detail_bgcolor    : str
+    _tableinfo_face    : str
+    _tableinfo_bgcolor : str
     _colname_size      : int
     _colname_color     : str
-    _type_size         : int
-    _type_color        : str
+    _coltype_face      : str
+    _coltype_color     : str
     _indicator_size    : int
     _pk_color          : str
     _fk_color          : str
@@ -180,12 +255,12 @@ class DiagramStyle(Style):
             tablename_size   : int|None         = None,
             tablename_color  : str|None         = None,
             tablename_bgcolor: str|None         = None,
-            detail_face      : str|None         = None,
-            detail_bgcolor   : str|None         = None,
+            tableinfo_face   : str|None         = None,
+            tableinfo_bgcolor: str|None         = None,
             colname_size     : int|None         = None,
             colname_color    : str|None         = None,
-            type_size        : int|None         = None,
-            type_color       : str|None         = None,
+            coltype_face     : str|None         = None,
+            coltype_color    : str|None         = None,
             indicator_size   : int|None         = None,
             pk_color         : str|None         = None,
             fk_color         : str|None         = None,
@@ -212,12 +287,12 @@ class DiagramStyle(Style):
         _check_gt_0(tablename_size,"tablename_size",int|None)
         _check_color(tablename_color,"tablename_color",noneok=True)
         _check_color(tablename_bgcolor,"tablename_bgcolor",noneok=True)
-        _check_str(detail_face,"detail_face",noneok=True)
-        _check_color(detail_bgcolor,"detail_bgcolor",noneok=True)
+        _check_str(tableinfo_face,"tableinfo_face",noneok=True)
+        _check_color(tableinfo_bgcolor,"tableinfo_bgcolor",noneok=True)
         _check_gt_0(colname_size,"colname_size",int|None)
         _check_color(colname_color,"colname_color",noneok=True)
-        _check_gt_0(type_size,"type_size",int|None)
-        _check_color(type_color,"type_color",noneok=True)
+        _check_str(coltype_face,"coltype_face",noneok=True)
+        _check_color(coltype_color,"coltype_color",noneok=True)
         _check_gt_0(indicator_size,"indicator_size",int|None)
         _check_color(pk_color,"pk_color",noneok=True)
         _check_color(fk_color,"fk_color",noneok=True)
@@ -253,12 +328,13 @@ class DiagramStyle(Style):
             self._tablename_color = tablename_color
         if tablename_bgcolor is not None:
             self._tablename_bgcolor = tablename_bgcolor
-        if detail_face       is not None: self._detail_face    = detail_face
-        if detail_bgcolor    is not None: self._detail_bgcolor = detail_bgcolor
+        if tableinfo_face    is not None: self._tableinfo_face = tableinfo_face
+        if tableinfo_bgcolor is not None:
+            self._tableinfo_bgcolor = tableinfo_bgcolor
         if colname_size      is not None: self._colname_size   = colname_size
         if colname_color     is not None: self._colname_color  = colname_color
-        if type_size         is not None: self._type_size      = type_size
-        if type_color        is not None: self._type_color     = type_color
+        if coltype_face      is not None: self._coltype_face   = coltype_face
+        if coltype_color     is not None: self._coltype_color = coltype_color
         if indicator_size    is not None: self._indicator_size = indicator_size
         if pk_color          is not None: self._pk_color       = pk_color
         if fk_color          is not None: self._fk_color       = fk_color
@@ -284,8 +360,7 @@ class Stylesheet:
 
     Stylesheet styles define values for every style property.  When
     :func:`schema_diagram` requires a property value for an element, it takes
-    it from a stylesheet if no corresponding style was given that provides a
-    value for the property.
+    it from a stylesheet if no value was provided through a style.
 
     :param diagram_title_style: Diagram title defaults.
 
@@ -299,8 +374,8 @@ class Stylesheet:
 
     :param subschema_colors: A palette of colors used for default
         :class:`Subschema` background colors.  :func:`schema_diagram` rotates
-        through these colors as it adds subschemas without defined backgrounds
-        to a diagram.
+        through these colors as it encounters subschemas without styled
+        backgrounds.
 
     :param diagram_style: Diagram style defaults.
     """
