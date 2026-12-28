@@ -4,9 +4,9 @@ from abc import ABC
 from copy import copy
 from dataclasses import dataclass, replace
 from types import EllipsisType
-from typing import Literal, Self
+from typing import Any, Literal, Self
 
-from ._util import (_check, _check_choice, _check_color, _check_ge_0,
+from ._check import (_check, _check_choice, _check_color, _check_ge_0,
                     _check_gt_0, _check_str)
 
 
@@ -50,10 +50,10 @@ type ColumnSpec = Literal['all','keys','refkeys','primarykeys','none']
 Which columns to show for tables:
 
 * ``all`` --- All columns (the default)
-* ``keys`` --- Columns that have **PK**, **FK**, or **U** key tags
-* ``refkeys`` --- Columns that have **PK** or **FK** key tags
-* ``primarykeys`` --- Columns that have **PK** key tags
-* ``none`` -- Show no columns; only table names appear in the diagram
+* ``keys`` --- Primary key, foreign key, and unique key columns
+* ``refkeys`` --- Primary key and foreign key columns
+* ``primarykeys`` --- Primary key columns only
+* ``none`` -- No columns shown; only the name of the table appears
 """
 
 type EdgePath = Literal['free','orthogonal']
@@ -97,7 +97,9 @@ class Style(ABC):
 
         * Names such as "red" or "khaki".  The set of color names available are
           those in Graphviz's `X11 color scheme
-          <https://graphviz.org/doc/info/colors.html#x11>`_.
+          <https://graphviz.org/doc/info/colors.html#x11>`_.  Color
+          "transparent" is special: it allows whatever is behind to show
+          through.
 
         * Three, six, or eight digit hex literals such as "#fa7", "#31B9EF", or
           "#55a0cf66".  Three and six digit literals specify RGB components;
@@ -117,27 +119,38 @@ class Style(ABC):
         style = TitleStyle(face='Charter, Cambria, serif')
     """
 
-    def _inherit(self, base) -> None:
-        for name, value in base.__dict__.items():
-            if not hasattr(self, name):
+    def _fill(self, base:Style|None, locald:dict[str,Any]) -> None:
+        if base is not None:
+            for name, value in base.__dict__.items():
+                setattr(self, name, value)
+        for name, value in locald.items():
+            if value is not None:
                 setattr(self, name, value)
 
-    def _replace(self, style:Self|None) -> Self:
-        if style is None:
+    def refine(self, other:Self|None) -> Self:
+        """
+        Refine a style with the properties of another.
+
+        :param other: Another style or None.
+
+        :return: If ``other`` is None, this style.  Otherwise, a style that
+            merges the property values of this style and ``other``, with the
+            properties of ``other`` having precedence.
+        """
+        if other is None:
             return self
         result = copy(self)
-        for name, value in style.__dict__.items():
+        for name, value in other.__dict__.items():
             setattr(result,name,value)
         return result
 
-
 class TitleStyle(Style):
 
-    _face       : str
-    _size       : int
-    _color      : str
-    _decoration : Decoration
-    _align      : Align
+    face       : str
+    size       : int
+    color      : str
+    decoration : Decoration
+    align      : Align
 
     def __init__(self, base:TitleStyle|None=None, *,
             face       : str|None        = None,
@@ -146,29 +159,23 @@ class TitleStyle(Style):
             decoration : Decoration|None = None,
             align      : Align|None      = None):
 
+        _check(base,"base",TitleStyle|None)
         _check_str(face,"face",noneok=True)
         _check_gt_0(size,"size",int|None)
         _check_color(color,"color",noneok=True)
         _check_choice(decoration,"decoration",Decoration,noneok=True)
         _check_choice(align,"align",Align,noneok=True)
 
-        if face       is not None: self._face       = face
-        if size       is not None: self._size       = size
-        if color      is not None: self._color      = color
-        if decoration is not None: self._decoration = decoration
-        if align      is not None: self._align      = align
-
-        if base is not None:
-            self._inherit(base)
+        self._fill(base, locals())
 
 
 class ClusterStyle(Style):
 
-    _bgcolor      : str
-    _border_style : BorderStyle
-    _border_width : float
-    _border_color : str
-    _margin       : float
+    bgcolor      : str
+    border_style : BorderStyle
+    border_width : float
+    border_color : str
+    margin       : float
 
     def __init__(self, base:ClusterStyle|None=None, *,
             bgcolor      : str|None         = None,
@@ -183,64 +190,54 @@ class ClusterStyle(Style):
         _check_color(border_color,"border_color",noneok=True)
         _check_ge_0(margin,"margin",float|int|None)
 
-        if bgcolor      is not None: self._bgcolor      = bgcolor
-        if border_style is not None: self._border_style = border_style
-        if border_width is not None: self._border_width = border_width
-        if border_color is not None: self._border_color = border_color
-        if margin       is not None: self._margin       = margin
-
-        if base is not None:
-            self._inherit(base)
+        self._fill(base, locals())
 
 
 class SubschemaStyle(Style):
 
-    _bgcolor : str | None
+    bgcolor : str | None
 
     def __init__(self, base:SubschemaStyle|None=None, *,
             bgcolor : str|None = None):
 
         _check_color(bgcolor,"bgcolor",noneok=True)
 
-        if bgcolor is not None: self._bgcolor = bgcolor
-
-        if base is not None:
-            self._inherit(base)
+        self._fill(base, locals())
 
 
 class DiagramStyle(Style):
 
-    _rankdir           : RankDir
-    _separation        : float
-    _show_indexed      : bool
-    _full_indicia      : bool
-    _column_spec       : ColumnSpec
-    _bgcolor           : str
-    _border_width      : int
-    _border_color      : str
-    _tablename_face    : str
-    _tablename_size    : int
-    _tablename_color   : str
-    _tablename_bgcolor : str
-    _tableinfo_face    : str
-    _tableinfo_bgcolor : str
-    _colname_size      : int
-    _colname_color     : str
-    _coltype_face      : str
-    _coltype_color     : str
-    _indicator_size    : int
-    _pk_color          : str
-    _fk_color          : str
-    _u_color           : str
-    _g_color           : str
-    _n_color           : str
-    _d_color           : str
-    _r_color           : str
-    _edge_path         : EdgePath
-    _edge_cue          : EdgeCue
-    _edge_width        : float
-    _edge_color        : str
-    _pad               : Pad
+    rankdir           : RankDir
+    separation        : float
+    show_indexed      : bool
+    full_indicia      : bool
+    column_spec       : ColumnSpec
+    bgcolor           : str
+    border_width      : int
+    border_color      : str
+    tablename_face    : str
+    tablename_size    : int
+    tablename_color   : str
+    tablename_bgcolor : str
+    tableinfo_face    : str
+    tableinfo_bgcolor : str
+    colname_size      : int
+    colname_color     : str
+    coltype_face      : str
+    coltype_color     : str
+    indicator_size    : int
+    pk_color          : str
+    fk_color          : str
+    u_color           : str
+    g_color           : str
+    n_color           : str
+    d_color           : str
+    r_color           : str
+    edge_path         : EdgePath
+    edge_cue          : EdgeCue
+    edge_width        : float
+    edge_color        : str
+    pad               : Pad
 
     def __init__(self, base:DiagramStyle|None=None, *,
             rankdir          : RankDir|None     = None,
@@ -309,48 +306,12 @@ class DiagramStyle(Style):
             case (xpad, ypad):
                 _check_ge_0(xpad,"pad x",float|int)
                 _check_ge_0(ypad,"pad y",float|int)
-            case (_,), (_, _, *_):
+            case (*_,):
                 raise ValueError("pad must be a single value or a pair")
             case _:
                 _check_ge_0(pad,"pad",float|int|None)
 
-        if rankdir           is not None: self._rankdir        = rankdir
-        if separation        is not None: self._separation     = separation
-        if show_indexed      is not None: self._show_indexed   = show_indexed
-        if full_indicia      is not None: self._full_indicia   = full_indicia
-        if column_spec       is not None: self._column_spec    = column_spec
-        if bgcolor       is not None: self._bgcolor    = bgcolor
-        if border_width      is not None: self._border_width   = border_width
-        if border_color      is not None: self._border_color   = border_color
-        if tablename_face    is not None: self._tablename_face = tablename_face
-        if tablename_size    is not None: self._tablename_size = tablename_size
-        if tablename_color   is not None:
-            self._tablename_color = tablename_color
-        if tablename_bgcolor is not None:
-            self._tablename_bgcolor = tablename_bgcolor
-        if tableinfo_face    is not None: self._tableinfo_face = tableinfo_face
-        if tableinfo_bgcolor is not None:
-            self._tableinfo_bgcolor = tableinfo_bgcolor
-        if colname_size      is not None: self._colname_size   = colname_size
-        if colname_color     is not None: self._colname_color  = colname_color
-        if coltype_face      is not None: self._coltype_face   = coltype_face
-        if coltype_color     is not None: self._coltype_color = coltype_color
-        if indicator_size    is not None: self._indicator_size = indicator_size
-        if pk_color          is not None: self._pk_color       = pk_color
-        if fk_color          is not None: self._fk_color       = fk_color
-        if u_color           is not None: self._u_color        = u_color
-        if g_color           is not None: self._g_color        = g_color
-        if n_color           is not None: self._n_color        = n_color
-        if d_color           is not None: self._d_color        = d_color
-        if r_color           is not None: self._r_color        = r_color
-        if edge_path         is not None: self._edge_path      = edge_path
-        if edge_cue          is not None: self._edge_cue       = edge_cue
-        if edge_width        is not None: self._edge_width     = edge_width
-        if edge_color        is not None: self._edge_color     = edge_color
-        if pad               is not None: self._pad            = pad
-
-        if base is not None:
-            self._inherit(base)
+        self._fill(base, locals())
 
 
 @dataclass(eq=False, slots=True, frozen=True)

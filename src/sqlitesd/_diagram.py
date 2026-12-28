@@ -14,7 +14,7 @@ from ._schema import Source, _ForeignKey, _Schema, _Table, _fold_name
 from ._schema import _load_schema
 from ._style import Stylesheet, ClusterStyle, DiagramStyle
 from ._style import SubschemaStyle, TitleStyle
-from ._util import _check, _check_choice, _check_iter, _check_str
+from ._check import _check, _check_choice, _check_iter, _check_str
 from .stylesheets import light
 
 __all__ = ()
@@ -57,10 +57,10 @@ class Title:
     def _markup(self, content:TextOrTableContent,
                 default:TitleStyle) -> TextOrTableContent:
 
-        style = default._replace(self._style)
+        style = default.refine(self._style)
 
         def decorate(content):
-            match style._decoration:
+            match style.decoration:
                 case "bold"      : return Bold(content)
                 case "italic"    : return Italic(content)
                 case "underline" : return Underline(content)
@@ -68,7 +68,7 @@ class Title:
             return content
 
         if isinstance(content,str):
-            align = style._align
+            align = style.align
             span = Span()
             for line in content.splitlines():
                 span.add((decorate(line) if line else " "), BR(align=align))
@@ -76,8 +76,8 @@ class Title:
         else:
             content = decorate(content)
 
-        return Font(content, color=style._color,
-                    face=style._face, point_size=style._size)
+        return Font(content, color=style.color,
+                    face=style.face, point_size=style.size)
 
 
 type Location = Literal['t','b']
@@ -98,8 +98,8 @@ class Group(ABC):
     _members : tuple[Group|str,...]
 
     @abstractmethod
-    def _set_attrs(self, block:Block, cx:_GroupContext) -> None:
-        ...
+    def _set_attrs(self, block:Block, cx:_GroupContext
+                   ) -> None: ... # pragma: no cover
 
     def _add_to(self, parent:Block, cx:_GroupContext) -> None:
 
@@ -180,15 +180,15 @@ class Cluster(Group):
 
     def _set_attrs(self, block:Block, cx:_GroupContext) -> None:
 
-        style = cx.stylesheet.cluster_style._replace(self._style)
+        style = cx.stylesheet.cluster_style.refine(self._style)
 
         block.graph(cluster=True, peripheries=0, style="solid",
-                    margin=style._margin, bgcolor=style._bgcolor)
+                    margin=style.margin, bgcolor=style.bgcolor)
 
-        if style._border_style != 'none':
-            block.graph(penwidth=style._border_width,
-                        pencolor=style._border_color,
-                        style=style._border_style, peripheries=1)
+        if style.border_style != 'none':
+            block.graph(penwidth=style.border_width,
+                        pencolor=style.border_color,
+                        style=style.border_style, peripheries=1)
 
         if (title := self._title) is not None:
             block.graph(label=title._markup(
@@ -231,14 +231,14 @@ class Subschema(Group):
 
     def _set_attrs(self, block:Block, cx:_GroupContext) -> None:
 
-        style = cx.stylesheet.subschema_style._replace(self._style)
+        style = cx.stylesheet.subschema_style.refine(self._style)
 
-        if style._bgcolor is None:
+        if style.bgcolor is None:
             colors = cx.subschema_colors
             bgcolor = colors[cx.subschema_index % len(colors)]
             cx.subschema_index += 1
         else:
-            bgcolor = style._bgcolor
+            bgcolor = style.bgcolor
 
         block.graph(cluster=True, peripheries=1, style="rounded",
                     penwidth=0, margin=20.0, bgcolor=bgcolor)
@@ -340,29 +340,29 @@ class Reference:
 
 def _table_markup(table:_Table, style:DiagramStyle) -> Markup:
 
-    show_indexed      = style._show_indexed
-    full_indicia      = style._full_indicia
-    column_spec       = style._column_spec
-    border_width      = style._border_width
-    border_color      = style._border_color
-    tablename_face    = style._tablename_face
-    tablename_size    = style._tablename_size
-    tablename_color   = style._tablename_color
-    tablename_bgcolor = style._tablename_bgcolor
-    tableinfo_face    = style._tableinfo_face
-    tableinfo_bgcolor = style._tableinfo_bgcolor
-    colname_size      = style._colname_size
-    colname_color     = style._colname_color
-    coltype_face      = style._coltype_face
-    coltype_color     = style._coltype_color
-    indicator_size    = style._indicator_size
-    pk_color          = style._pk_color
-    fk_color          = style._fk_color
-    u_color           = style._u_color
-    g_color           = style._g_color
-    n_color           = style._n_color
-    d_color           = style._d_color
-    r_color           = style._r_color
+    show_indexed      = style.show_indexed
+    full_indicia      = style.full_indicia
+    column_spec       = style.column_spec
+    border_width      = style.border_width
+    border_color      = style.border_color
+    tablename_face    = style.tablename_face
+    tablename_size    = style.tablename_size
+    tablename_color   = style.tablename_color
+    tablename_bgcolor = style.tablename_bgcolor
+    tableinfo_face    = style.tableinfo_face
+    tableinfo_bgcolor = style.tableinfo_bgcolor
+    colname_size      = style.colname_size
+    colname_color     = style.colname_color
+    coltype_face      = style.coltype_face
+    coltype_color     = style.coltype_color
+    indicator_size    = style.indicator_size
+    pk_color          = style.pk_color
+    fk_color          = style.fk_color
+    u_color           = style.u_color
+    g_color           = style.g_color
+    n_color           = style.n_color
+    d_color           = style.d_color
+    r_color           = style.r_color
 
     html_table = HtmlTable(
         cellspacing=0, cellborder=0, border=border_width, color=border_color,
@@ -531,25 +531,22 @@ def schema_diagram(source:Source, *,
     for ref in additional_refs:
         ref._add_to_schema(schema)
 
-    style = stylesheet.diagram_style._replace(style)
+    style = stylesheet.diagram_style.refine(style)
 
     dot = Dot(directed=True, multigraph=True).use_theme(
-        _crow_theme if style._edge_cue == 'crow' else _arrow_theme)
+        _crow_theme if style.edge_cue == 'crow' else _arrow_theme)
 
-    dot.edge_default(penwidth=style._edge_width,
-                     color=style._edge_color)
+    dot.edge_default(penwidth=style.edge_width,
+                     color=style.edge_color)
 
-    if style._edge_path == 'orthogonal':
+    if style.edge_path == 'orthogonal':
         dot.graph(splines="ortho")
 
-    if style._bgcolor is not None:
-        dot.graph(bgcolor=style._bgcolor)
-
-    dot.graph(rankdir=style._rankdir, nodesep=style._separation,
-              ranksep=style._separation,
-              pad=(f"{style._pad[0]},{style._pad[1]}"
-                   if isinstance(style._pad,tuple) else
-                   style._pad))
+    dot.graph(rankdir=style.rankdir, bgcolor=style.bgcolor,
+              nodesep=style.separation, ranksep=style.separation,
+              pad=(f"{style.pad[0]},{style.pad[1]}"
+                   if isinstance(style.pad,tuple) else
+                   style.pad))
 
     if title is not None:
         dot.graph(label=title._markup(
@@ -565,7 +562,7 @@ def schema_diagram(source:Source, *,
                 raise ValueError(f"Specified table {name} is not in schema")
             include.add(table)
 
-    if groups is not None:
+    if groups:
         cx = _GroupContext(schema,include,stylesheet)
         for group in groups:
             group._add_to(dot,cx)

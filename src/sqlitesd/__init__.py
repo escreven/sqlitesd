@@ -5,7 +5,7 @@ Generate SQLite schema diagrams.
 __version__ = "0.2.2dev1"
 
 __all__ = (
-    "Source", "ScriptError",
+    "Source", "ScriptFile", "ScriptText", "ScriptError",
     "Title", "Group", "Cluster", "Subschema", "SameRank",
     "Reference", "schema_diagram",
     "Location", "Decoration", "Align", "BorderStyle", "RankDir", "ColumnSpec",
@@ -14,7 +14,7 @@ __all__ = (
     "Stylesheet"
 )
 
-from ._schema import Source, ScriptError
+from ._schema import Source, ScriptFile, ScriptText, ScriptError
 
 from ._diagram import (
     Title, Location, Group, Cluster, Subschema, SameRank,

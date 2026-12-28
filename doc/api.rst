@@ -19,6 +19,12 @@ Programmatic Interface
 .. autoclass:: Reference
     :members:
 
+.. autoclass:: ScriptFile
+    :members:
+
+.. autoclass:: ScriptText
+    :members:
+
 .. autoclass:: ScriptError
     :show-inheritance:
     :members:

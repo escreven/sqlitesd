@@ -29,6 +29,9 @@ end;
 create table t2 (a); create table t3(
     b);
 
+-- should be skipped when loading schema from script; fails if executed
+release savepoint does_not_exist;
+
 create unique index main
 .print on t1(b)
 ;
