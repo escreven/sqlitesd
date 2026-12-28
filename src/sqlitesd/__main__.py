@@ -1,5 +1,4 @@
 from collections.abc import Sequence
-from curses.ascii import isspace
 import re
 import sys
 import sqlite3
