@@ -16,12 +16,14 @@ Usage
 
     python3 -m sqlitesd SOURCE [options]
 
-``SOURCE`` is a path to a SQLite database file or SQLite script.  If
-``SOURCE`` is a database file, sqlitesd opens it read-only and produces a
-diagram of its ``main`` schema.  If ``SOURCE`` is a script (a file with a
-``.sql`` extension), sqlitesd extracts and executes the CREATE and DROP
-statements it contains in a SQLite ``:memory:`` database and produces a diagram
-of the resulting schema.
+``SOURCE`` is a path to a SQLite database file or script, or ``-`` for standard
+input.  Script files have extension ``.sql`` or ``.ddl``; standard input must
+be a script.
+
+If ``SOURCE`` is a database file, sqlitesd opens it read-only and produces a
+diagram of its ``main`` schema.  If ``SOURCE`` is a script (file or standard
+input), sqlitesd extracts all CREATE and DROP statements, executes them in a
+SQLite ``:memory:`` database, then produces a diagram of the resulting schema.
 
 By default, the diagram is rendered as an SVG image and written to a file in
 the current directory.  For example, the command
@@ -45,9 +47,10 @@ Output
 
 .. option:: -o OUTPUT, --output OUTPUT
 
-    Write the diagram to file ``OUTPUT``, or to standard output if
-    ``OUTPUT`` is ``-``.  The default output file name is the basename of
-    ``SOURCE`` with its last extension replaced by the output format.
+    Write the diagram to file ``OUTPUT``, or to standard output if ``OUTPUT``
+    is ``-``.  The output option must be given if ``SOURCE`` is standard input,
+    otherwise the default output file name is the basename of ``SOURCE`` with
+    its last extension replaced by the output format.
 
 .. option:: -f FORMAT, --format FORMAT
 
@@ -61,11 +64,12 @@ Output
 
 .. option:: -y, --yes
 
-    Overwrite an existing output file without asking for confirmation.
-    By default, sqlitesd prompts for confirmation on standard error and
-    reads the response from standard input.
+    Overwrite an existing output file without requiring confirmation.  By
+    default, sqlitesd prompts for confirmation when ``SOURCE`` is a file and
+    exits with an error when ``SOURCE`` is standard input.
 
-The three commands below produce equivalent results.
+Assuming ``registration.pdf`` does not exist, the four commands below produce
+equivalent results.
 
 .. code-block:: bash
 
@@ -73,8 +77,13 @@ The three commands below produce equivalent results.
 
     python3 -m sqlitesd db/registration.sql -f pdf
 
+    cat db/registration.sql | python3 -m sqlitesd - -o registration.pdf
+
     python3 -m sqlitesd db/registration.sql -f gv -o - | dot -Tpdf > registration.pdf
 
+If ``registration.pdf`` does exist, the first two commands prompt for overwrite
+confirmation, the third exits with an error message and non-zero status, and
+the last overwrites silently.
 
 Styling
 -------
@@ -201,11 +210,11 @@ Content
 
     Specify which columns to show for each table, one of
 
-    * ``all`` -- all columns (the default)
-    * ``keys`` -- primary key, foreign key, and unique key columns
-    * ``refkeys`` -- primary key and foreign key columns
-    * ``primarykeys`` -- primary key columns only
-    * ``none`` -- table names only
+    * ``all`` -- All columns (the default)
+    * ``keys`` -- Primary key, foreign key, and unique key columns
+    * ``refkeys`` -- Primary key and foreign key columns
+    * ``primarykeys`` -- Primary key columns only
+    * ``none`` -- No columns shown; only the name of the table appears
 
 .. option:: -l TABLES, --tables TABLES
 

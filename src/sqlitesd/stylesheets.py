@@ -56,7 +56,7 @@ _dark_cluster_style = ClusterStyle(
     _root_cluster_style, border_color="#cccccc")
 
 _root_subschema_style = SubschemaStyle()
-_root_subschema_style._bgcolor = None
+_root_subschema_style.bgcolor = None
 
 _root_diagram_style = DiagramStyle(
     rankdir            = "LR",

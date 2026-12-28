@@ -12,7 +12,7 @@ from gvdot import Dot, InvocationException, ProcessException, TimeoutException
 from ._diagram import Group, Cluster, Reference, SameRank, Subschema, Title
 from ._diagram import schema_diagram
 from ._style import ColumnSpec, DiagramStyle, RankDir, Stylesheet
-from ._schema import ScriptError, _fold_name
+from ._schema import ScriptError, ScriptText, _fold_name
 from .stylesheets import _STYLESHEET_TABLE, light
 
 __all__ = ()
@@ -339,28 +339,30 @@ def _parser() -> argparse.ArgumentParser:
     parser.set_defaults(groupargs=None)
 
     parser.add_argument('source', metavar='SOURCE',
-        help="A SQLite database or .sql script.  The SOURCE positional "
-             "argument should appear before any options.")
+        help="""A SQLite database or script file, or - for standard input.
+             Script files have extension .sql or .ddl; standard input must be
+             a script.  The SOURCE positional argument should appear before any
+             options.""")
 
     parser.add_argument('-h', '--help', action="help",
-        help="Show this message and exit.")
+        help="""Show this message and exit.""")
 
     output = parser.add_argument_group("output")
 
     output.add_argument('-o', '--output',
-        help="Output file or - for standard output.  The "
-             "default is the SOURCE basename with the last extension "
-             "replaced by FORMAT.")
+        help="""Output file or - for standard output.  The output option must
+             be given if SOURCE is standard input, otherwise the default is the
+             SOURCE basename with the last extension replaced by FORMAT.""")
 
     output.add_argument('-f', '--format', type=str.lower,
-        help="Either an image output format such as svg, png or pdf, or "
-             "gv for Graphviz DOT language. "
-             "The default is svg when OUTPUT is not given or when writing "
-             "to standard output and "
-             "inferred from the OUTPUT filename otherwise.")
+        help="""Either an image output format such as svg, png or pdf, or gv
+             for Graphviz DOT language. The default is svg when OUTPUT is not
+             given or when writing to standard output and inferred from the
+             OUTPUT filename otherwise.""")
 
     output.add_argument('-y', '--yes', action='store_true',
-        help="Overwrite an existing output file without asking.")
+        help="""Overwrite an existing output file without requiring
+             confirmation.""")
 
     style = parser.add_argument_group("styling")
 
@@ -368,90 +370,89 @@ def _parser() -> argparse.ArgumentParser:
 
     style.add_argument('-e', '--stylesheet', type=_stylesheet, default=light,
         metavar='STYLESHEET',
-        help="Select a stylesheet, one of "
-             f'{', '.join(ssnames)}.  "light" and "dark" have transparent '
-             'backgrounds.  The default is "light".')
+        help=f"""Select a stylesheet, one of {', '.join(ssnames)}.  "light" and
+             "dark" have transparent backgrounds.  The default is "light".""")
 
     style.add_argument('-d', '--rankdir', type=str.upper,
         choices=get_args(RankDir.__value__),
-        help="Layout direction.  T, B, L, and R stand for top, bottom, "
-             "left, and right respectively.  The default is LR "
-             "(left parent tables toward right child tables).")
+        help="""Layout direction.  T, B, L, and R stand for top, bottom, left,
+             and right respectively.  The default is LR (left parent tables
+             toward right child tables).""")
 
     style.add_argument('-p', '--edge-path', type=str.lower,
         default='free',
         choices=('free','orthogonal'),
-        help="Foreign key edge path constraint. Free paths can be complex "
-             "curves while orthogonal paths have only horizontal and "
-             "vertical segments. The default is free.")
+        help="""Foreign key edge path constraint. Free paths can be complex
+             curves while orthogonal paths have only horizontal and vertical
+             segments. The default is free.""")
 
     style.add_argument('-q', '--edge-cue', type=str.lower,
         default='arrow',
         choices=('arrow','crow'),
-        help="Foreign key edge parent/child cue. By default, arrowheads on "
-             "the parent side indicate reference direction. Choice crow "
-             "uses a traditional crow's foot or crossbar on the child side "
-             "instead.")
+        help="""Foreign key edge parent/child cue. By default, arrowheads on
+             the parent side indicate reference direction. Choice crow uses a
+             traditional crow's foot or crossbar on the child side instead.""")
 
     style.add_argument('-x', '--show-indexed', action='store_true',
-        help="Mark indexed columns.")
+        help="""Mark indexed columns.""")
 
     style.add_argument('-u', '--full-indicia', action='store_true',
-        help="Show additional key tags and value traits.")
+        help="""Show additional key tags and value traits.""")
 
     style.add_argument('-m', '--pad', type=_pad, metavar='X[,Y]',
-        help="Empty space surrounding all diagram elements measured in "
-             "inches. If given as one value, that number specifies "
-             "padding on all sides.  If given as a pair, the first number "
-             "specifies padding on the left and right sides, while "
-             "second specifies padding on the top and bottom. "
-             "The default is 0.0555 (four points).")
+        help="""Empty space surrounding all diagram elements measured in
+             inches.  If given as one value, that number specifies padding on
+             all sides.  If given as a pair, the first number specifies padding
+             on the left and right sides, while second specifies padding on the
+             top and bottom. The default is 0.0555 (four points).""")
 
     adorn = parser.add_argument_group("adornments")
 
     adorn.add_argument('-t', '--title', nargs='+', action=_Adornment,
-        metavar='TITLE [LOCATION]', help="Include a diagram title.")
+        metavar='TITLE [LOCATION]',
+        help="""Include a diagram title.""")
 
     groups = parser.add_argument_group("groups")
 
     groups.add_argument('-s', '--subschema', nargs='+', action=_Adornment,
         metavar='TABLES [TITLE [LOCATION]]',
-        help="Place tables together in an optionally titled shaded area.  "
-             "This option can be repeated to specify multiple "
-             "subschemas.")
+        help="""Place tables together in an optionally titled shaded area.
+             This option can be repeated to specify multiple subschemas.""")
 
     groups.add_argument('-c', '--cluster', action=_Adornment, metavar='TABLES',
-        help="Place tables together in the diagram. This option can be "
-             "repeated to specify multiple clusters.")
+        help="""Place tables together in the diagram. This option can be
+             repeated to specify multiple clusters.""")
 
     groups.add_argument('-k', '--samerank', action=_Adornment, metavar='TABLES',
-        help="Place tables on the same rank.  This option can be repeated "
-             "to specify multiple same-rank layout constraints.")
+        help="""Place tables on the same rank.  This option can be repeated to
+             specify multiple same-rank layout constraints.""")
 
     content = parser.add_argument_group("content")
 
     content.add_argument('-n', '--columns', type=str.lower,
         choices=get_args(ColumnSpec.__value__),
-        help="Columns to show.  By default, all columns are shown.")
+        help="""Columns to show.  By default, all columns are shown.""")
 
     content.add_argument('-l', '--tables', type=_tables,
-        help="Include only these tables.  By default, all tables are included.")
+        help="""Include only these tables.  By default, all tables
+             are included.""")
 
     content.add_argument('-r', '--add-reference', action='append',
         type=_reference, metavar='REFERENCE',
-        help="Add a "
-             "'child_table (column [, column]...) REFERENCES parent_table' "
-             "foreign key reference to the diagram.  This option can be "
-             "repeated to add more than one reference.")
+        help="""Add a
+             'child_table (column [, column]...) REFERENCES parent_table'
+             foreign key reference to the diagram.  This option can be
+             repeated to add more than one reference.""")
 
     return parser
 
 #
-# Write the schema diagram result, prompting the user in case of overwrite
-# unless option --yes was given.
+# Write the schema diagram result, prompting the user or raising an exception
+# in case of overwrite unless option --yes was given.
 #
 
-def _write(dot:Dot, output:str, format:str|None, yes:bool) -> None:
+def _write(dot:Dot, output:str, format:str|None,
+           yes:bool, canprompt:bool) -> None:
 
     if output == '-':
         if format == 'gv':
@@ -469,9 +470,13 @@ def _write(dot:Dot, output:str, format:str|None, yes:bool) -> None:
         path = Path(output)
 
         if not yes and path.exists():
+            if not canprompt:
+                raise RuntimeError(
+                    f"would overwrite {path}; use --yes to force")
             print(f"Overwrite {output!r}? [y/N] ", file=sys.stderr,
-                end='', flush=True)
-            if sys.stdin.readline().strip().lower() not in ('y', 'yes'):
+                  end='', flush=True)
+            response = sys.stdin.readline().strip().lower()
+            if response not in ('y', 'yes'):
                 return
             yes = True
 
@@ -488,6 +493,14 @@ def _main() -> None:
     args = parser.parse_args()
 
     try:
+        if args.source == "-":
+            if args.output is None:
+                raise ArgumentError(None,
+                    "OUTPUT must be specified when SOURCE is standard input")
+            source = ScriptText(sys.stdin.buffer.read().decode("utf-8-sig"))
+        else:
+            source = args.source
+
         style = DiagramStyle(
             rankdir=args.rankdir, edge_path=args.edge_path,
             edge_cue=args.edge_cue, show_indexed=args.show_indexed,
@@ -502,11 +515,11 @@ def _main() -> None:
                   _build_groups(args.groupargs))
 
         dot = schema_diagram(
-            args.source, title=args.title, groups=groups,
+            source, title=args.title, groups=groups,
             tables=args.tables, style=style, stylesheet=args.stylesheet,
             additional_refs=args.add_reference)
 
-        _write(dot, output, args.format, args.yes)
+        _write(dot, output, args.format, args.yes, args.source != '-')
 
     #
     # Avoid tracebacks for the exceptions that are likely to be use or

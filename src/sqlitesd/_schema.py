@@ -16,22 +16,47 @@ from typing import Any
 __all__ = ()
 
 
-type Source = Connection | tuple[Connection,str] | str | PathLike
+type Source = (Connection | tuple[Connection,str] | str | PathLike |
+               ScriptFile | ScriptText)
 """
 A schema definition source.  A source can be
 
-1.  An open SQLite connection.  By default, the diagrammer depicts schema
-    "main".  If given as a pair, the second element is the name of the schema
-    to depict.
+    1.  An open SQLite connection.  By default, the diagrammer depicts schema
+        "main".  If given as a pair, the second element is the name of the
+        schema to depict.
 
-2.  An existing SQLite database file.  The diagrammer opens the database file
-    in read-only mode and depicts its "main" schema.
+    2.  An existing SQLite database file specified as a string or PathLike
+        object without extension ``.sql`` or ``.ddl``.  The diagrammer opens
+        the database file in read-only mode and depicts its "main" schema.
 
-3.  A SQLite script file (a file with extension ``.sql``).  The diagrammer
-    extracts DROP and CREATE statements from the script and executes those
-    statements in a SQLite ``:memory:`` database, depicting the resulting
-    schema.
+    3.  A SQLite script file specified as a string or PathLike object with
+        extension ``.sql`` or ``.ddl``, or as a :class:`ScriptFile`.  The
+        diagrammer reads the script and processes it as described below.
+
+    4.  A :class:`ScriptText` object.  The diagrammer processes the script text
+        as described below.
+
+A script can be any input accepted by the SQLite3 CLI including comments, dot
+commands, and arbitrary SQL statements.  The diagrammer extracts all DROP and
+CREATE statements from the script, executes those statements in a SQLite
+``:memory:`` database, then depicts the resulting schema.
 """
+
+class ScriptFile:
+    """
+    Identify a file as a SQLite script regardless of extension.
+    """
+    def __init__(self, file: str | PathLike):
+        self._file: str | PathLike = file
+
+
+class ScriptText:
+    """
+    Literal SQLite script text.
+    """
+    def __init__(self, text: str):
+        self._text: str = text
+
 
 class ScriptError(RuntimeError):
     """
@@ -339,6 +364,8 @@ def _load_with_savepoint(conn:Connection, schema_name:str):
 
 def _load_schema(source:Source) -> _Schema:
 
+    script:str|None = None
+
     match source:
         case Connection() as conn:
             return _load_with_savepoint(conn, "main")
@@ -348,18 +375,24 @@ def _load_schema(source:Source) -> _Schema:
 
         case str() | PathLike():
             filepath = Path(source)
+            if filepath.suffix in ('.sql', '.ddl'):
+                script = filepath.read_text(encoding="utf-8-sig")
+
+        case ScriptFile():
+            script = Path(source._file).read_text(encoding="utf-8-sig")
+
+        case ScriptText():
+            script = source._text
 
         case _:
             raise ValueError(f"Invalid source {source!r}")
 
-    if filepath.suffix == '.sql':
+    if script is not None:
         #
         # We are loading from a script.  Extract the DDL statements (DROP and
         # CREATE) and execute them in a :memory: database, then load that
         # database's schema.
         #
-        with open(filepath) as f:
-            script = f.read()
 
         with closing(sqlite3.connect(":memory:")) as conn:
 
