@@ -25,6 +25,7 @@
 - Explicit UTF-8 decoding of SQL script files, including support for a
   byte order mark.
 - Validation of invalid padding sequences.
+- Removed spurious import of `curses.ascii.isspace`.
 
 ## 0.2.1 - 2026-12-21
 
