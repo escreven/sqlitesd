@@ -10,11 +10,11 @@
 <!-- book -->
 <g id="node1" class="node">
 <title>book</title>
-<polygon fill="#ecebea" stroke="none" points="0,-117.38 0,-213.88 144.75,-213.88 144.75,-117.38 0,-117.38"/>
+<polygon fill="#eeedec" stroke="none" points="0,-117.38 0,-213.88 144.75,-213.88 144.75,-117.38 0,-117.38"/>
 <polygon fill="black" stroke="black" points="0,-194.62 0,-194.62 144.75,-194.62 144.75,-194.62 0,-194.62"/>
 <polygon fill="none" stroke="black" points="0,-117.38 0,-213.88 144.75,-213.88 144.75,-117.38 0,-117.38"/>
 <polygon fill="#554444" stroke="none" points="1,-194.62 1,-212.88 143.75,-212.88 143.75,-194.62 1,-194.62"/>
-<text xml:space="preserve" text-anchor="start" x="57.38" y="-198.88" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">book</text>
+<text xml:space="preserve" text-anchor="start" x="57.38" y="-198.88" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">book</text>
 <text xml:space="preserve" text-anchor="start" x="3" y="-184.9" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="18.25" y="-184.38" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="95.75" y="-184.75" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -39,11 +39,11 @@
 <!-- copy -->
 <g id="node3" class="node">
 <title>copy</title>
-<polygon fill="#ecebea" stroke="none" points="180.75,-54.38 180.75,-150.88 291,-150.88 291,-54.38 180.75,-54.38"/>
+<polygon fill="#eeedec" stroke="none" points="180.75,-54.38 180.75,-150.88 291,-150.88 291,-54.38 180.75,-54.38"/>
 <polygon fill="black" stroke="black" points="180.75,-131.62 180.75,-131.62 291,-131.62 291,-131.62 180.75,-131.62"/>
 <polygon fill="none" stroke="black" points="180.75,-54.38 180.75,-150.88 291,-150.88 291,-54.38 180.75,-54.38"/>
 <polygon fill="#554444" stroke="none" points="181.75,-131.62 181.75,-149.88 290,-149.88 290,-131.62 181.75,-131.62"/>
-<text xml:space="preserve" text-anchor="start" x="220.5" y="-135.88" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">copy</text>
+<text xml:space="preserve" text-anchor="start" x="220.5" y="-135.88" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">copy</text>
 <text xml:space="preserve" text-anchor="start" x="183.75" y="-121.9" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="199" y="-121.38" font-family="sans-serif" font-size="10.00">book_id </text>
 <text xml:space="preserve" text-anchor="start" x="242.75" y="-121.75" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -77,11 +77,11 @@
 <!-- checkout -->
 <g id="node2" class="node">
 <title>checkout</title>
-<polygon fill="#ecebea" stroke="none" points="327,-39.12 327,-166.12 465,-166.12 465,-39.12 327,-39.12"/>
+<polygon fill="#eeedec" stroke="none" points="327,-39.12 327,-166.12 465,-166.12 465,-39.12 327,-39.12"/>
 <polygon fill="black" stroke="black" points="327,-146.88 327,-146.88 465,-146.88 465,-146.88 327,-146.88"/>
 <polygon fill="none" stroke="black" points="327,-39.12 327,-166.12 465,-166.12 465,-39.12 327,-39.12"/>
 <polygon fill="#554444" stroke="none" points="328,-146.88 328,-165.12 464,-165.12 464,-146.88 328,-146.88"/>
-<text xml:space="preserve" text-anchor="start" x="367.5" y="-151.12" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">checkout</text>
+<text xml:space="preserve" text-anchor="start" x="367.5" y="-151.12" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">checkout</text>
 <text xml:space="preserve" text-anchor="start" x="330" y="-137.15" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="345.25" y="-136.62" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="416" y="-137" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -123,11 +123,11 @@
 <!-- shelf -->
 <g id="node4" class="node">
 <title>shelf</title>
-<polygon fill="#ecebea" stroke="none" points="16.88,0 16.88,-81.25 127.88,-81.25 127.88,0 16.88,0"/>
+<polygon fill="#eeedec" stroke="none" points="16.88,0 16.88,-81.25 127.88,-81.25 127.88,0 16.88,0"/>
 <polygon fill="black" stroke="black" points="16.88,-62 16.88,-62 127.88,-62 127.88,-62 16.88,-62"/>
 <polygon fill="none" stroke="black" points="16.88,0 16.88,-81.25 127.88,-81.25 127.88,0 16.88,0"/>
 <polygon fill="#554444" stroke="none" points="17.88,-62 17.88,-80.25 126.88,-80.25 126.88,-62 17.88,-62"/>
-<text xml:space="preserve" text-anchor="start" x="57.38" y="-66.25" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">shelf</text>
+<text xml:space="preserve" text-anchor="start" x="57.38" y="-66.25" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">shelf</text>
 <text xml:space="preserve" text-anchor="start" x="19.88" y="-52.27" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="35.12" y="-51.75" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="78.88" y="-52.12" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>

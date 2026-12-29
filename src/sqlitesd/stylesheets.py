@@ -43,7 +43,7 @@ _dark_cluster_title_style = TitleStyle(
     _root_title_style, size=16, color="#cfcfcf")
 
 _dark_subschema_title_style = TitleStyle(
-    _root_title_style, size=16, face="sans-serif", color="#bebebe")
+    _root_title_style, size=16, face="sans-serif", color="#c6c6c6")
 
 _root_cluster_style = ClusterStyle(
     bgcolor="transparent", border_style="none",
@@ -80,9 +80,9 @@ _root_diagram_style = DiagramStyle(
 _light_diagram_style = DiagramStyle(
     _root_diagram_style,
     border_color       = "black",
-    tablename_color    = "#eecc88",
+    tablename_color    = "#f8d287",
     tablename_bgcolor  = "#554444",
-    tableinfo_bgcolor  = "#ecebea",
+    tableinfo_bgcolor  = "#eeedec",
     colname_color      = "black",
     coltype_color      = "#333388",
     pk_color           = "#0f766e",
@@ -97,7 +97,7 @@ _light_diagram_style = DiagramStyle(
 _dark_diagram_style = DiagramStyle(
     _root_diagram_style,
     border_color       = "#9999aa",
-    tablename_color    = "#caa570",
+    tablename_color    = "#dbad6d",
     tablename_bgcolor  = "#2b2c2d",
     tableinfo_bgcolor  = "#232425",
     colname_color      = "#cccccc",

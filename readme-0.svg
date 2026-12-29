@@ -10,11 +10,11 @@
 <!-- assistant -->
 <g id="node1" class="node">
 <title>assistant</title>
-<polygon fill="#ecebea" stroke="none" points="490.12,-326.98 490.12,-377.73 605.62,-377.73 605.62,-326.98 490.12,-326.98"/>
+<polygon fill="#eeedec" stroke="none" points="490.12,-326.98 490.12,-377.73 605.62,-377.73 605.62,-326.98 490.12,-326.98"/>
 <polygon fill="black" stroke="black" points="490.12,-358.48 490.12,-358.48 605.62,-358.48 605.62,-358.48 490.12,-358.48"/>
 <polygon fill="none" stroke="black" points="490.12,-326.98 490.12,-377.73 605.62,-377.73 605.62,-326.98 490.12,-326.98"/>
 <polygon fill="#554444" stroke="none" points="491.12,-358.48 491.12,-376.73 604.62,-376.73 604.62,-358.48 491.12,-358.48"/>
-<text xml:space="preserve" text-anchor="start" x="519.75" y="-362.73" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">assistant</text>
+<text xml:space="preserve" text-anchor="start" x="519.75" y="-362.73" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">assistant</text>
 <text xml:space="preserve" text-anchor="start" x="493.12" y="-348.75" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="508.38" y="-348.23" font-family="sans-serif" font-size="10.00">class_id </text>
 <text xml:space="preserve" text-anchor="start" x="560.38" y="-348.6" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -27,11 +27,11 @@
 <!-- section -->
 <g id="node11" class="node">
 <title>section</title>
-<polygon fill="#ecebea" stroke="none" points="642.75,-274.73 642.75,-355.98 763.5,-355.98 763.5,-274.73 642.75,-274.73"/>
+<polygon fill="#eeedec" stroke="none" points="642.75,-274.73 642.75,-355.98 763.5,-355.98 763.5,-274.73 642.75,-274.73"/>
 <polygon fill="black" stroke="black" points="642.75,-336.73 642.75,-336.73 763.5,-336.73 763.5,-336.73 642.75,-336.73"/>
 <polygon fill="none" stroke="black" points="642.75,-274.73 642.75,-355.98 763.5,-355.98 763.5,-274.73 642.75,-274.73"/>
 <polygon fill="#554444" stroke="none" points="643.75,-336.73 643.75,-354.98 762.5,-354.98 762.5,-336.73 643.75,-336.73"/>
-<text xml:space="preserve" text-anchor="start" x="680.62" y="-340.98" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">section</text>
+<text xml:space="preserve" text-anchor="start" x="680.62" y="-340.98" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">section</text>
 <text xml:space="preserve" text-anchor="start" x="645.75" y="-327" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="661" y="-326.48" font-family="sans-serif" font-size="10.00">class_id </text>
 <text xml:space="preserve" text-anchor="start" x="715.25" y="-326.85" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -61,11 +61,11 @@
 <!-- class -->
 <g id="node2" class="node">
 <title>class</title>
-<polygon fill="#ecebea" stroke="none" points="325.5,-231.73 325.5,-312.98 453,-312.98 453,-231.73 325.5,-231.73"/>
+<polygon fill="#eeedec" stroke="none" points="325.5,-231.73 325.5,-312.98 453,-312.98 453,-231.73 325.5,-231.73"/>
 <polygon fill="black" stroke="black" points="325.5,-293.73 325.5,-293.73 453,-293.73 453,-293.73 325.5,-293.73"/>
 <polygon fill="none" stroke="black" points="325.5,-231.73 325.5,-312.98 453,-312.98 453,-231.73 325.5,-231.73"/>
 <polygon fill="#554444" stroke="none" points="326.5,-293.73 326.5,-311.98 452,-311.98 452,-293.73 326.5,-293.73"/>
-<text xml:space="preserve" text-anchor="start" x="373.5" y="-297.98" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">class</text>
+<text xml:space="preserve" text-anchor="start" x="373.5" y="-297.98" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">class</text>
 <text xml:space="preserve" text-anchor="start" x="328.5" y="-284" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="343.75" y="-283.48" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="404" y="-283.85" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -95,11 +95,11 @@
 <!-- meeting -->
 <g id="node5" class="node">
 <title>meeting</title>
-<polygon fill="#ecebea" stroke="none" points="803.25,-127.23 803.25,-269.48 934.5,-269.48 934.5,-127.23 803.25,-127.23"/>
+<polygon fill="#eeedec" stroke="none" points="803.25,-127.23 803.25,-269.48 934.5,-269.48 934.5,-127.23 803.25,-127.23"/>
 <polygon fill="black" stroke="black" points="803.25,-250.23 803.25,-250.23 934.5,-250.23 934.5,-250.23 803.25,-250.23"/>
 <polygon fill="none" stroke="black" points="803.25,-127.23 803.25,-269.48 934.5,-269.48 934.5,-127.23 803.25,-127.23"/>
 <polygon fill="#554444" stroke="none" points="804.25,-250.23 804.25,-268.48 933.5,-268.48 933.5,-250.23 804.25,-250.23"/>
-<text xml:space="preserve" text-anchor="start" x="843.75" y="-254.48" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">meeting</text>
+<text xml:space="preserve" text-anchor="start" x="843.75" y="-254.48" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">meeting</text>
 <text xml:space="preserve" text-anchor="start" x="806.25" y="-240.5" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="821.5" y="-239.98" font-family="sans-serif" font-size="10.00">class_id </text>
 <text xml:space="preserve" text-anchor="start" x="886.25" y="-240.35" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -154,11 +154,11 @@
 <!-- course -->
 <g id="node3" class="node">
 <title>course</title>
-<polygon fill="#ecebea" stroke="none" points="168,-55.1 168,-151.6 289.5,-151.6 289.5,-55.1 168,-55.1"/>
+<polygon fill="#eeedec" stroke="none" points="168,-55.1 168,-151.6 289.5,-151.6 289.5,-55.1 168,-55.1"/>
 <polygon fill="black" stroke="black" points="168,-132.35 168,-132.35 289.5,-132.35 289.5,-132.35 168,-132.35"/>
 <polygon fill="none" stroke="black" points="168,-55.1 168,-151.6 289.5,-151.6 289.5,-55.1 168,-55.1"/>
 <polygon fill="#554444" stroke="none" points="169,-132.35 169,-150.6 288.5,-150.6 288.5,-132.35 169,-132.35"/>
-<text xml:space="preserve" text-anchor="start" x="207.75" y="-136.6" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">course</text>
+<text xml:space="preserve" text-anchor="start" x="207.75" y="-136.6" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">course</text>
 <text xml:space="preserve" text-anchor="start" x="171" y="-122.63" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="186.25" y="-122.1" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="240.5" y="-122.48" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -192,11 +192,11 @@
 <!-- prerequisite -->
 <g id="node7" class="node">
 <title>prerequisite</title>
-<polygon fill="#ecebea" stroke="none" points="332.62,-55.35 332.62,-121.35 445.88,-121.35 445.88,-55.35 332.62,-55.35"/>
+<polygon fill="#eeedec" stroke="none" points="332.62,-55.35 332.62,-121.35 445.88,-121.35 445.88,-55.35 332.62,-55.35"/>
 <polygon fill="black" stroke="black" points="332.62,-102.1 332.62,-102.1 445.88,-102.1 445.88,-102.1 332.62,-102.1"/>
 <polygon fill="none" stroke="black" points="332.62,-55.35 332.62,-121.35 445.88,-121.35 445.88,-55.35 332.62,-55.35"/>
 <polygon fill="#554444" stroke="none" points="333.62,-102.1 333.62,-120.35 444.88,-120.35 444.88,-102.1 333.62,-102.1"/>
-<text xml:space="preserve" text-anchor="start" x="351.75" y="-106.35" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">prerequisite</text>
+<text xml:space="preserve" text-anchor="start" x="351.75" y="-106.35" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">prerequisite</text>
 <text xml:space="preserve" text-anchor="start" x="335.62" y="-92.38" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="350.88" y="-91.85" font-family="sans-serif" font-size="10.00">course_id </text>
 <text xml:space="preserve" text-anchor="start" x="400.62" y="-92.23" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -222,11 +222,11 @@
 <!-- satisfier -->
 <g id="node10" class="node">
 <title>satisfier</title>
-<polygon fill="#ecebea" stroke="none" points="489,-66.35 489,-132.35 606.75,-132.35 606.75,-66.35 489,-66.35"/>
+<polygon fill="#eeedec" stroke="none" points="489,-66.35 489,-132.35 606.75,-132.35 606.75,-66.35 489,-66.35"/>
 <polygon fill="black" stroke="black" points="489,-113.1 489,-113.1 606.75,-113.1 606.75,-113.1 489,-113.1"/>
 <polygon fill="none" stroke="black" points="489,-66.35 489,-132.35 606.75,-132.35 606.75,-66.35 489,-66.35"/>
 <polygon fill="#554444" stroke="none" points="490,-113.1 490,-131.35 605.75,-131.35 605.75,-113.1 490,-113.1"/>
-<text xml:space="preserve" text-anchor="start" x="522.75" y="-117.35" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">satisfier</text>
+<text xml:space="preserve" text-anchor="start" x="522.75" y="-117.35" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">satisfier</text>
 <text xml:space="preserve" text-anchor="start" x="492" y="-103.38" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="507.25" y="-102.85" font-family="sans-serif" font-size="10.00">course_id </text>
 <text xml:space="preserve" text-anchor="start" x="561.5" y="-103.23" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -252,11 +252,11 @@
 <!-- instructor -->
 <g id="node4" class="node">
 <title>instructor</title>
-<polygon fill="#ecebea" stroke="none" points="173.25,-187.35 173.25,-253.35 284.25,-253.35 284.25,-187.35 173.25,-187.35"/>
+<polygon fill="#eeedec" stroke="none" points="173.25,-187.35 173.25,-253.35 284.25,-253.35 284.25,-187.35 173.25,-187.35"/>
 <polygon fill="black" stroke="black" points="173.25,-234.1 173.25,-234.1 284.25,-234.1 284.25,-234.1 173.25,-234.1"/>
 <polygon fill="none" stroke="black" points="173.25,-187.35 173.25,-253.35 284.25,-253.35 284.25,-187.35 173.25,-187.35"/>
 <polygon fill="#554444" stroke="none" points="174.25,-234.1 174.25,-252.35 283.25,-252.35 283.25,-234.1 174.25,-234.1"/>
-<text xml:space="preserve" text-anchor="start" x="198.38" y="-238.35" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">instructor</text>
+<text xml:space="preserve" text-anchor="start" x="198.38" y="-238.35" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">instructor</text>
 <text xml:space="preserve" text-anchor="start" x="176.25" y="-224.38" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="191.5" y="-223.85" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="235.25" y="-224.23" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -282,11 +282,11 @@
 <!-- person -->
 <g id="node6" class="node">
 <title>person</title>
-<polygon fill="#ecebea" stroke="none" points="0,-249.85 0,-376.85 132,-376.85 132,-249.85 0,-249.85"/>
+<polygon fill="#eeedec" stroke="none" points="0,-249.85 0,-376.85 132,-376.85 132,-249.85 0,-249.85"/>
 <polygon fill="black" stroke="black" points="0,-357.6 0,-357.6 132,-357.6 132,-357.6 0,-357.6"/>
 <polygon fill="none" stroke="black" points="0,-249.85 0,-376.85 132,-376.85 132,-249.85 0,-249.85"/>
 <polygon fill="#554444" stroke="none" points="1,-357.6 1,-375.85 131,-375.85 131,-357.6 1,-357.6"/>
-<text xml:space="preserve" text-anchor="start" x="44.62" y="-361.85" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">person</text>
+<text xml:space="preserve" text-anchor="start" x="44.62" y="-361.85" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">person</text>
 <text xml:space="preserve" text-anchor="start" x="3" y="-347.88" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="18.25" y="-347.35" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="83" y="-347.73" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -331,11 +331,11 @@
 <!-- student -->
 <g id="node12" class="node">
 <title>student</title>
-<polygon fill="#ecebea" stroke="none" points="342,-406.98 342,-457.73 436.5,-457.73 436.5,-406.98 342,-406.98"/>
+<polygon fill="#eeedec" stroke="none" points="342,-406.98 342,-457.73 436.5,-457.73 436.5,-406.98 342,-406.98"/>
 <polygon fill="black" stroke="black" points="342,-438.48 342,-438.48 436.5,-438.48 436.5,-438.48 342,-438.48"/>
 <polygon fill="none" stroke="black" points="342,-406.98 342,-457.73 436.5,-457.73 436.5,-406.98 342,-406.98"/>
 <polygon fill="#554444" stroke="none" points="343,-438.48 343,-456.73 435.5,-456.73 435.5,-438.48 343,-438.48"/>
-<text xml:space="preserve" text-anchor="start" x="365.25" y="-442.73" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">student</text>
+<text xml:space="preserve" text-anchor="start" x="365.25" y="-442.73" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">student</text>
 <text xml:space="preserve" text-anchor="start" x="345" y="-428.75" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="360.25" y="-428.23" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="387.5" y="-428.6" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -369,11 +369,11 @@
 <!-- registration -->
 <g id="node8" class="node">
 <title>registration</title>
-<polygon fill="#ecebea" stroke="none" points="799.5,-344.1 799.5,-440.6 938.25,-440.6 938.25,-344.1 799.5,-344.1"/>
+<polygon fill="#eeedec" stroke="none" points="799.5,-344.1 799.5,-440.6 938.25,-440.6 938.25,-344.1 799.5,-344.1"/>
 <polygon fill="black" stroke="black" points="799.5,-421.35 799.5,-421.35 938.25,-421.35 938.25,-421.35 799.5,-421.35"/>
 <polygon fill="none" stroke="black" points="799.5,-344.1 799.5,-440.6 938.25,-440.6 938.25,-344.1 799.5,-344.1"/>
 <polygon fill="#554444" stroke="none" points="800.5,-421.35 800.5,-439.6 937.25,-439.6 937.25,-421.35 800.5,-421.35"/>
-<text xml:space="preserve" text-anchor="start" x="832.88" y="-425.6" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">registration</text>
+<text xml:space="preserve" text-anchor="start" x="832.88" y="-425.6" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">registration</text>
 <text xml:space="preserve" text-anchor="start" x="802.5" y="-411.63" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="817.75" y="-411.1" font-family="sans-serif" font-size="10.00">student_id </text>
 <text xml:space="preserve" text-anchor="start" x="890" y="-411.48" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -398,11 +398,11 @@
 <!-- room -->
 <g id="node9" class="node">
 <title>room</title>
-<polygon fill="#ecebea" stroke="none" points="10.5,-70.48 10.5,-182.23 121.5,-182.23 121.5,-70.48 10.5,-70.48"/>
+<polygon fill="#eeedec" stroke="none" points="10.5,-70.48 10.5,-182.23 121.5,-182.23 121.5,-70.48 10.5,-70.48"/>
 <polygon fill="black" stroke="black" points="10.5,-162.98 10.5,-162.98 121.5,-162.98 121.5,-162.98 10.5,-162.98"/>
 <polygon fill="none" stroke="black" points="10.5,-70.48 10.5,-182.23 121.5,-182.23 121.5,-70.48 10.5,-70.48"/>
 <polygon fill="#554444" stroke="none" points="11.5,-162.98 11.5,-181.23 120.5,-181.23 120.5,-162.98 11.5,-162.98"/>
-<text xml:space="preserve" text-anchor="start" x="50.25" y="-167.23" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">room</text>
+<text xml:space="preserve" text-anchor="start" x="50.25" y="-167.23" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">room</text>
 <text xml:space="preserve" text-anchor="start" x="13.5" y="-153.25" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="28.75" y="-152.73" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="72.5" y="-153.1" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>
@@ -485,11 +485,11 @@
 <!-- term -->
 <g id="node13" class="node">
 <title>term</title>
-<polygon fill="#ecebea" stroke="none" points="169.88,-289.1 169.88,-385.6 287.62,-385.6 287.62,-289.1 169.88,-289.1"/>
+<polygon fill="#eeedec" stroke="none" points="169.88,-289.1 169.88,-385.6 287.62,-385.6 287.62,-289.1 169.88,-289.1"/>
 <polygon fill="black" stroke="black" points="169.88,-366.35 169.88,-366.35 287.62,-366.35 287.62,-366.35 169.88,-366.35"/>
 <polygon fill="none" stroke="black" points="169.88,-289.1 169.88,-385.6 287.62,-385.6 287.62,-289.1 169.88,-289.1"/>
 <polygon fill="#554444" stroke="none" points="170.88,-366.35 170.88,-384.6 286.62,-384.6 286.62,-366.35 170.88,-366.35"/>
-<text xml:space="preserve" text-anchor="start" x="214.12" y="-370.6" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#eecc88">term</text>
+<text xml:space="preserve" text-anchor="start" x="214.12" y="-370.6" font-family="Hiragino Maru Gothic ProN, Manjari, Arial Rounded MT, Calibri, source-sans-pro, ui-rounded, sans-serif" font-size="13.00" fill="#f8d287">term</text>
 <text xml:space="preserve" text-anchor="start" x="172.88" y="-356.63" font-family="sans-serif" font-weight="bold" font-size="8.00" fill="#0f766e">PK</text>
 <text xml:space="preserve" text-anchor="start" x="188.12" y="-356.1" font-family="sans-serif" font-size="10.00">id </text>
 <text xml:space="preserve" text-anchor="start" x="238.62" y="-356.48" font-family="sans-serif" font-size="8.00" fill="#333388">INTEGER</text>

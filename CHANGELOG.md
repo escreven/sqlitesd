@@ -1,5 +1,8 @@
 ## Unreleased
 
+## Changed
+- Adjusted stylesheet colors.
+
 ## 0.3.0 - 2026-12-28
 
 ## Added

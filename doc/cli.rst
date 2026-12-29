@@ -184,9 +184,9 @@ Examples:
 
 .. code-block:: bash
 
-    python3 -m sqlitesd db/irrigation.sql --tables emitter,drip
-    python3 -m sqlitesd db/irrigation.sql --tables 'emitter, drip'
-    python3 -m sqlitesd db/order.sql --tables 'order, "order line"'
+    python3 -m sqlitesd db/irrigation.sql --subschema emitter,drip
+    python3 -m sqlitesd db/irrigation.sql --subschema 'emitter, drip'
+    python3 -m sqlitesd db/order.sql --subschema 'order, "order line"'
 
 Groups can be nested, with group membership determining the group hierarchy.
 The group hierarchy is strict: a group must be disjoint from, a subset of, or a

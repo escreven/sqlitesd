@@ -486,7 +486,7 @@ def schema_diagram(source:Source, *,
     :param stylesheet: A collection of style defaults.  The default is the
         predefined stylesheet ``light``.
 
-    :param additional_refs: Additional foreign key references to add to the
+    :param additional_refs: Additional foreign key references to include in the
         diagram.
 
     :return: A gvdot :class:`~gvdot.Dot` object.
