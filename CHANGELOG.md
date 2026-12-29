@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 0.3.0 - 2026-12-28
+
 ## Added
 - Support for SQLite scripts read from standard input by the CLI.
 - Support for script files with the `.ddl` extension.

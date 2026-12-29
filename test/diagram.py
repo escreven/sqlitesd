@@ -2,7 +2,6 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 from gvdot.markup import Bold
-from sqlitesd._style import ColumnSpec
 from utility import DB, expect_ex
 from sqlitesd import schema_diagram, DiagramStyle, ClusterStyle
 from sqlitesd import SubschemaStyle, TitleStyle, Title, Cluster
