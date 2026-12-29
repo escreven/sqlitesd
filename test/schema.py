@@ -139,10 +139,27 @@ def test_bad_source():
     expect_ex(sqlite3.OperationalError,lambda: _load_schema(DB/"absent.db"))
 
 
-def test_windows_filenames():
+def test_uris():
     """
-    Read-only URIs are handled correctly on Windows.  (Courtesy of monkey
-    patching, this test runs on all platforms.)
+    Database URIs are formed correctly.
+    """
+    from unittest.mock import patch
+    connect = sqlite3.connect
+    with patch('sqlite3.connect') as open_db:
+        for filename, uri in (
+                (r'db/onetable.db', 'file:db/onetable.db?mode=ro'),
+                (r'/etc/db/S%#?E.db', 'file:/etc/db/S%25%23%3fE.db?mode=ro')):
+            with closing(connect(DB/"onetable.db")) as conn:
+                open_db.return_value = conn
+                assert list(_load_schema(filename).tables) == ['example']
+                open_db.assert_called_once_with(uri,uri=True,autocommit=True)
+                open_db.reset_mock()
+
+
+def test_windows_uris():
+    """
+    Database URIs are formed correctly given Windows filenames.  (Courtesy of
+    monkey patching, this test runs on all platforms.)
     """
     from unittest.mock import patch
     connect = sqlite3.connect
@@ -150,8 +167,8 @@ def test_windows_filenames():
           patch('sqlite3.connect') as open_db):
         platform.name = 'nt'
         for filename, uri in (
-                (r'db\onetable.db', 'file:db/onetable.db?mode=ro'),
-                (r'C:\db\100%#1.db', 'file:/C:/db/100%25%231.db?mode=ro')):
+                (r'db\\onetable.db', 'file:db/onetable.db?mode=ro'),
+                (r'C:\db\S%#?E.db', 'file:/C:/db/S%25%23%3fE.db?mode=ro')):
             with closing(connect(DB/"onetable.db")) as conn:
                 open_db.return_value = conn
                 assert list(_load_schema(filename).tables) == ['example']

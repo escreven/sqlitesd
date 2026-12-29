@@ -3,8 +3,12 @@ import re
 from pathlib import Path
 from typing import Callable
 
-DB = Path(__file__).resolve().parents[1] / "db"
 
+#
+# Repository directory containing sample databases and scripts.
+#
+
+DB = Path(__file__).resolve().parents[1] / "db"
 
 #
 # Very approximate output format detection.
@@ -18,7 +22,6 @@ def is_svg(data:bytes) -> bool:
 
 def is_png(data:bytes) -> bool:
     return data.startswith(b'\x89PNG')
-
 
 #
 # Raise an AssertionError iff fn() does not raise the given exception type.

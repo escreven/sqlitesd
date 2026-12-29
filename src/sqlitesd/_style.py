@@ -2,8 +2,7 @@ from __future__ import annotations
 
 from abc import ABC
 from copy import copy
-from dataclasses import dataclass, replace
-from types import EllipsisType
+from dataclasses import dataclass
 from typing import Any, Literal, Self
 
 from ._check import (_check, _check_choice, _check_color, _check_ge_0,

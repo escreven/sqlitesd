@@ -14,7 +14,7 @@ from ._schema import Source, _ForeignKey, _Schema, _Table, _fold_name
 from ._schema import _load_schema
 from ._style import Stylesheet, ClusterStyle, DiagramStyle
 from ._style import SubschemaStyle, TitleStyle
-from ._check import _check, _check_choice, _check_iter, _check_str
+from ._check import _check, _check_choice, _check_iter
 from .stylesheets import light
 
 __all__ = ()

@@ -419,12 +419,12 @@ def _load_schema(source:Source) -> _Schema:
         database = database.replace("?","%3f")
         database = database.replace("#","%23")
 
-        if os.name == 'nt':
+        if os.name == 'nt': # pragma: no cover
             database = database.replace("\\","/")
 
         database = re.sub("//+","/",database)
 
-        if os.name == 'nt':
+        if os.name == 'nt': # pragma: no cover
             if re.match("^[a-zA-Z]:",database):
                 database = "/" + database
 
