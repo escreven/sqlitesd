@@ -1,3 +1,10 @@
+[![PyPI Version](https://img.shields.io/pypi/v/sqlitesd.svg)](https://pypi.org/project/sqlitesd/)
+[![Test Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/escreven/sqlitesd/blob/main/.github/workflows/test.yml)
+[![Read the Docs Status](https://readthedocs.org/projects/sqlitesd/badge/?version=latest)](https://sqlitesd.readthedocs.io)
+[![View on GitHub](https://img.shields.io/badge/Source-GitHub-blue?logo=github)](https://github.com/escreven/sqlitesd)
+![Python Version](https://img.shields.io/pypi/pyversions/sqlitesd)
+
+
 Generate SQLite schema diagrams from database files and scripts, either
 from the command line or programmatically.
 
@@ -43,8 +50,9 @@ python3 -m sqlitesd db/registration.sql -o readme-2.svg \
 ![Readme Example 2](https://raw.githubusercontent.com/escreven/sqlitesd/main/readme-2.svg)
 
 Notice the schema source was a SQLite script, not a database file.  Given a
-script, sqlitesd extracts and executes the CREATE and DROP statements in a
-SQLite `:memory:` database, then produces a diagram for the resulting schema.
+script, sqlitesd extracts and executes the CREATE, DROP, and ALTER TABLE
+statements in a SQLite `:memory:` database, then produces a diagram for the
+resulting schema.
 
 ## Programmatic Generation
 

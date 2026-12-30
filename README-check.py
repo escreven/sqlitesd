@@ -10,7 +10,6 @@
 
 import re
 import sys
-from pathlib import Path
 
 link_re = re.compile(r"]\(\s*([^\s]+)\s*\)")
 math_re = re.compile(r"\s\$([^\s][^$]*[^\s]|[^\s])\$|\$\$")
