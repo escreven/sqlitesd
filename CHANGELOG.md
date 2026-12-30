@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 1.0.0 - 2026-12-30
+
 ## Changed
 - Adjusted stylesheet colors.
 - Script ALTER TABLE statements are now executed.
