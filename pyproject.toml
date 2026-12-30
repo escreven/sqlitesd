@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sqlitesd"
-version = "0.3.0"
+version = "1.0.0"
 description = "Generate SQLite schema diagrams."
 readme = "README.md"
 authors = [{ name = "Edward Screven" }]
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "gvdot>=1.6.2"
+    "gvdot>=1.7.0"
 ]
 keywords = [ "sqlite", "database", "schema",
              "diagram", "graphviz" ]

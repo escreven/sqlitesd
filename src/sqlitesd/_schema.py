@@ -37,9 +37,9 @@ A schema definition source.  A source can be
         as described below.
 
 A script can be any input accepted by the SQLite3 CLI including comments, dot
-commands, and arbitrary SQL statements.  The diagrammer extracts all DROP and
-CREATE statements from the script, executes those statements in a SQLite
-``:memory:`` database, then depicts the resulting schema.
+commands, and arbitrary SQL statements.  The diagrammer extracts all CREATE,
+DROP and ALTER TABLE statements from the script, executes those statements in a
+SQLite ``:memory:`` database, then depicts the resulting schema.
 """
 
 class ScriptFile:
@@ -97,7 +97,7 @@ _PREAMBLE_RE = re.compile(
     r''')+''',
     re.MULTILINE | re.DOTALL)
 
-_DDL_RE = re.compile(r"(?:drop|create)\W", re.I)
+_DDL_RE = re.compile(r"(?:drop|create|alter)\W", re.I)
 
 def _ddl_statements(script:str) -> Iterator[tuple[int,str]]:
 

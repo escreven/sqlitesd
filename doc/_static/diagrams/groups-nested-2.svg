@@ -11,7 +11,7 @@
 <g id="clust1" class="cluster">
 <title>%11</title>
 <path fill="#0000ff" fill-opacity="0.400000" stroke="black" stroke-width="0" d="M163.75,-113.12C163.75,-113.12 632.5,-113.12 632.5,-113.12 638.5,-113.12 644.5,-119.12 644.5,-125.12 644.5,-125.12 644.5,-318.12 644.5,-318.12 644.5,-324.12 638.5,-330.12 632.5,-330.12 632.5,-330.12 163.75,-330.12 163.75,-330.12 157.75,-330.12 151.75,-324.12 151.75,-318.12 151.75,-318.12 151.75,-125.12 151.75,-125.12 151.75,-119.12 157.75,-113.12 163.75,-113.12"/>
-<text xml:space="preserve" text-anchor="start" x="369.62" y="-313.38" font-family="sans-serif" font-size="16.00" fill="#c6c6c6">Per Site</text>
+<text xml:space="preserve" text-anchor="start" x="350.12" y="-313.38" font-family="sans-serif" font-size="16.00" fill="#c6c6c6">Configuration</text>
 </g>
 <g id="clust2" class="cluster">
 <title>%13</title>

@@ -105,6 +105,30 @@ def test_script_error():
     assert str(ex) == f"Script error for statement on line 12: {ex.description}"
 
 
+def test_attached():
+    """
+    Script ATTACH statements in scripts are not executed so DDL statements
+    referencing the resulting schema fail.
+    """
+    ex = expect_ex(ScriptError,lambda: _load_schema(DB/"attached.sql"))
+    assert ex.lineno == 9
+    assert "attached" in ex.description
+
+
+def test_alter():
+    """
+    ALTER statements in scripts are executed.
+    """
+    tables = _load_schema(DB/"alter.sql").tables
+    assert set(tables) == {'final'}
+    table = tables['final']
+    cols = table.columns
+    assert set(cols) == {'one', 'second', 'four'}
+    assert not cols['second'].nullable
+    assert cols['four'].type == 'decimal(6,2)'
+    assert cols['four'].nullable
+
+
 def test_connection():
     """
     Schemas can be loaded from connections, and loading a schema through a

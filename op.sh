@@ -405,7 +405,7 @@ check_deployment() {
     echo "Installing dependencies."
 
     $withenv && python -m pip install --upgrade pip setuptools wheel \
-             && python -m pip install ipython notebook pillow coverage ||
+             && python -m pip install gvdot coverage ||
         fail "Could not install dependencies."
 
     echo "Installing sqlitesd ${repo_version} from ${name}."

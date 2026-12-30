@@ -183,6 +183,7 @@ class ClusterStyle(Style):
             border_color : str|None         = None,
             margin       : float|None       = None):
 
+        _check(base,"base",ClusterStyle|None)
         _check_color(bgcolor,"bgcolor",noneok=True)
         _check_choice(border_style,"border_style",BorderStyle,noneok=True)
         _check_ge_0(border_width,"border_width",float|int|None)
@@ -199,6 +200,7 @@ class SubschemaStyle(Style):
     def __init__(self, base:SubschemaStyle|None=None, *,
             bgcolor : str|None = None):
 
+        _check(base,"base",SubschemaStyle|None)
         _check_color(bgcolor,"bgcolor",noneok=True)
 
         self._fill(base, locals())
@@ -271,6 +273,7 @@ class DiagramStyle(Style):
             edge_color       : str|None         = None,
             pad              : float|tuple[float,float]|None = None):
 
+        _check(base,"base",DiagramStyle|None)
         _check_choice(rankdir,"rankdir",RankDir,noneok=True)
         _check_gt_0(separation,"separation",float|int|None)
         _check(show_indexed,"show_indexed",bool|None)
