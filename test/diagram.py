@@ -303,8 +303,18 @@ def test_argument_validation():
 
 def test_bad_style():
     """
-    Styles validate their initializer arguments.
+    Styles validate their bases and their initializer arguments.
     """
+    assert TitleStyle()
+    assert ClusterStyle()
+    assert SubschemaStyle()
+    assert DiagramStyle()
+
+    expect_ex(ValueError,lambda: TitleStyle(ClusterStyle()))   # type:ignore
+    expect_ex(ValueError,lambda: ClusterStyle(TitleStyle()))   # type:ignore
+    expect_ex(ValueError,lambda: SubschemaStyle(TitleStyle())) # type:ignore
+    expect_ex(ValueError,lambda: DiagramStyle(TitleStyle()))   # type:ignore
+
     for args in (dict(face=1), dict(face=''),
                  dict(size='8'), dict(size=0),
                  dict(color=1), dict(color='#12'),

@@ -2,6 +2,8 @@
 
 ## Changed
 - Adjusted stylesheet colors.
+- Script ALTER TABLE statements are now executed.
+- Now using gvdot's GitHub render bug work around in notebooks that need it
 
 ## 0.3.0 - 2026-12-28
 

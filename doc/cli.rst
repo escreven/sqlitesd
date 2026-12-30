@@ -22,8 +22,9 @@ be a script.
 
 If ``SOURCE`` is a database file, sqlitesd opens it read-only and produces a
 diagram of its ``main`` schema.  If ``SOURCE`` is a script (file or standard
-input), sqlitesd extracts all CREATE and DROP statements, executes them in a
-SQLite ``:memory:`` database, then produces a diagram of the resulting schema.
+input), sqlitesd extracts all CREATE, DROP, and ALTER TABLE statements,
+executes them in a SQLite ``:memory:`` database, then produces a diagram of the
+resulting schema.
 
 By default, the diagram is rendered as an SVG image and written to a file in
 the current directory.  For example, the command

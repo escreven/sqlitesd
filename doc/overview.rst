@@ -13,10 +13,10 @@ Overview
 Package sqlitesd generates schema diagrams depicting tables and foreign key
 references between those tables.  The definitions of those tables and foreign
 keys are loaded from either a SQLite database or a SQLite script.  When loading
-from a SQLite script, sqlitesd extracts and executes all CREATE and DROP
-statements in a ``:memory:`` database then produces a diagram from the resulting
-schema.  Other script content such as comments, dot commands, and other SQL
-statements are ignored.
+from a SQLite script, sqlitesd extracts and executes all CREATE, DROP, and
+ALTER TABLE statements in a ``:memory:`` database then produces a diagram from
+the resulting schema.  Other script content such as comments, dot commands, and
+other SQL statements are ignored.
 
 Tables
 ------
@@ -437,7 +437,7 @@ or
     :align: center
     :alt: Zone, emitter, and drip clustered together
 
-|br|
+|br| Tables ``zone`` and ``emitter`` are now closer together.
 
 Subschemas
 ~~~~~~~~~~
@@ -450,7 +450,7 @@ optional titles.
 
     python3 -m sqlitesd db/irrigation.sql -o groups-subschema.svg \
         --stylesheet dark:coal --edge-path orthogonal --edge-cue crow \
-        --pad 0.3 --subschema zone,emitter,drip "Per Site"
+        --pad 0.3 --subschema zone,emitter,drip "Configuration"
 
 or
 
@@ -460,13 +460,13 @@ or
     from sqlitesd.stylesheets import dark_coal
 
     schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
-        groups=[ Subschema("zone", "emitter", "drip", title=Title("Per Site")) ],
+        groups=[ Subschema("zone", "emitter", "drip", title=Title("Configuration")) ],
         style=DiagramStyle(edge_path="orthogonal", edge_cue="crow", pad=0.3)
     ).save("groups-subschema.svg")
 
 .. image:: _static/diagrams/groups-subschema.svg
     :align: center
-    :alt: Zone, emitter, and drip in the Per Site subschema
+    :alt: Zone, emitter, and drip in the Configuration subschema
 
 |br|
 
@@ -481,7 +481,7 @@ are actually columns in the layout.
 
     python3 -m sqlitesd db/irrigation.sql -o groups-samerank.svg \
         --stylesheet dark:coal --edge-path orthogonal --edge-cue crow \
-        --pad 0.3 --subschema zone,emitter,drip "Per Site" --samerank site,model
+        --pad 0.3 --subschema zone,emitter,drip "Configuration" --samerank site,model
 
 or
 
@@ -491,7 +491,7 @@ or
     from sqlitesd.stylesheets import dark_coal
 
     schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
-        groups=[ Subschema("zone", "emitter", "drip", title=Title("Per Site")),
+        groups=[ Subschema("zone", "emitter", "drip", title=Title("Configuration")),
                  SameRank("site", "model") ],
         style=DiagramStyle(edge_path="orthogonal", edge_cue="crow", pad=0.3)
     ).save("groups-samerank.svg")
@@ -539,14 +539,14 @@ cluster styling command line options.
         style=ClusterStyle(border_style="dotted", margin=18))
 
     schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
-        groups=[ Subschema("zone", emitter_group, title=Title("Per Site")),
+        groups=[ Subschema("zone", emitter_group, title=Title("Configuration")),
                  SameRank("model", "site") ],
         style=DiagramStyle(edge_path="orthogonal", edge_cue="crow", pad=0.3)
     ).save("groups-nested-1.svg")
 
 .. image:: _static/diagrams/groups-nested-1.svg
     :align: center
-    :alt: Dotted cluster around emitter and drip within Per Site
+    :alt: Dotted cluster around emitter and drip within Configuration
 
 |br| But we can achieve something similar by nesting subschemas.
 
@@ -554,12 +554,12 @@ cluster styling command line options.
 
     python3 -m sqlitesd db/irrigation.sql -o groups-nested-2.svg \
         --stylesheet dark:coal --edge-path orthogonal --edge-cue crow \
-        --pad 0.3 --subschema zone,emitter,drip "Per Site" \
+        --pad 0.3 --subschema zone,emitter,drip "Configuration" \
         --subschema emitter,drip --samerank model,site
 
 .. image:: _static/diagrams/groups-nested-2.svg
     :align: center
-    :alt: Emitter and drip in a subschema within Per Site
+    :alt: Emitter and drip in a subschema within Configuration
 
 |br| The tables ``emitter`` and ``drip`` are in a subschema within the "Per
 Site" subschema because ``{emitter,drip}`` is a subset of
@@ -702,7 +702,7 @@ used to develop the examples in this document contains a cell similar to
     from sqlitesd.stylesheets import dark_coal
 
     dot = schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
-        groups=[ Subschema("zone", "emitter", "drip", title=Title("Per Site")),
+        groups=[ Subschema("zone", "emitter", "drip", title=Title("Configuration")),
                  SameRank("site", "model") ],
         style=DiagramStyle(edge_path="orthogonal", edge_cue="crow", pad=0.3))
 

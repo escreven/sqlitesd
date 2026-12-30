@@ -56,8 +56,9 @@ are another.
     :alt: Readme Example 2
 
 Notice the schema source was a SQLite script, not a database file.  Given a
-script, sqlitesd extracts and executes the CREATE and DROP statements in a
-SQLite ``:memory:`` database, then produces a diagram for the resulting schema.
+script, sqlitesd extracts and executes the CREATE, DROP, and ALTER TABLE
+statements in a SQLite ``:memory:`` database, then produces a diagram for the
+resulting schema.
 
 Programmatic Generation
 -----------------------
