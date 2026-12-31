@@ -77,14 +77,15 @@ padding on the top and bottom.
 
 class Style(ABC):
     """
-    A style is a set of presentation property values giving an application
+    A style consists of presentation property values giving an application
     control of fonts, colors, borders, margins, padding and other visual
     aspects of a diagram.
 
     There are :class:`Style` subclasses specific to titles, clusters,
     subschemas, and the diagram itself.  The first initializer argument of each
     subclass is ``base``, an optional style of the same type from which the
-    constructed style inherits.
+    constructed style copies values before assigning values given as
+    initializer parameters.
 
     The default value of a style property is taken from the diagram's
     :class:`Stylesheet` when the diagram is constructed.

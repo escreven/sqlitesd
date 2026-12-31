@@ -561,8 +561,8 @@ cluster styling command line options.
     :align: center
     :alt: Emitter and drip in a subschema within Configuration
 
-|br| The tables ``emitter`` and ``drip`` are in a subschema within the "Per
-Site" subschema because ``{emitter,drip}`` is a subset of
+|br| The tables ``emitter`` and ``drip`` are in a subschema within the
+"Configuration" subschema because ``{emitter,drip}`` is a subset of
 ``{zone,emitter,drip}``.
 
 

@@ -473,7 +473,7 @@ def schema_diagram(source:Source, *,
 
     :param title: An optional diagram title.
 
-    :param groups: Possible nested groups of tables.  Groups affect layout and
+    :param groups: Possibly nested groups of tables.  Groups affect layout and
         some types of groups may be styled.  By default, there are no groups.
 
     :param tables: Tables to include in the diagram.  By default, all tables
@@ -483,8 +483,8 @@ def schema_diagram(source:Source, *,
 
     :param style: Optional styling for the diagram.
 
-    :param stylesheet: A collection of style defaults.  The default is the
-        predefined stylesheet ``light``.
+    :param stylesheet: A collection of style defaults.  If not given,
+        :func:`schema_diagram` uses the predefined stylesheet ``light``.
 
     :param additional_refs: Additional foreign key references to include in the
         diagram.
@@ -500,7 +500,7 @@ def schema_diagram(source:Source, *,
 
     :raises OSError: A SQL script cannot be opened or read.
 
-    :raises ScriptError: A DDL statement in a SQL script fails.
+    :raises ScriptError: A DDL statement in a SQL script failed.
 
     :raises sqlite3.Error: SQLite cannot open the database or read its schema.
 
