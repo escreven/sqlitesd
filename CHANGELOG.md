@@ -1,5 +1,12 @@
 ## Unreleased
 
+#### Added
+- Tests for border_style validation and `border_style='rounded'` backward
+  compatibility.
+
+#### Changed
+- Small edit to command line help.
+
 ## 1.0.1 - 2027-01-01
 
 #### Changed

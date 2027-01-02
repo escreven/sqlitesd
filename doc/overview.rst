@@ -45,7 +45,8 @@ and
 .. _indicators:
 
 By default, sqlitesd displays four fields for each table column: a key tag, the
-column name, the column type, and a value trait.  There are three key tags
+column name, the column type, and a value trait.  There are three key tags and
+four value traits:
 
 .. list-table::
     :header-rows: 1
@@ -66,7 +67,9 @@ column name, the column type, and a value trait.  There are three key tags
         since the constraint or index may be composite, or the index may be
         partial.
 
-and four value traits.
+.. rst-class:: subtle-hr
+
+----
 
 .. list-table::
     :header-rows: 1
@@ -74,7 +77,7 @@ and four value traits.
     :class: wrap-table
     :width: 80%
 
-    * - Trait
+    * - Value Trait
       - Indicates
     * - **R**
       - The column is an alias for the table's SQLite ROWID.
@@ -698,7 +701,7 @@ used to develop the examples in this document contains a cell similar to
 
 .. code-block:: python
 
-    from sqlitesd import schema_diagram, DiagramStyle, Subschema, SameRank,     Title
+    from sqlitesd import schema_diagram, DiagramStyle, Subschema, SameRank, Title
     from sqlitesd.stylesheets import dark_coal
 
     dot = schema_diagram("db/irrigation.sql", stylesheet=dark_coal,
