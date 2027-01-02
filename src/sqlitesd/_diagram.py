@@ -9,6 +9,7 @@ from gvdot import Block, Dot, Markup
 from gvdot.markup import BR, HR, TD, TR, Bold, Entity, Font, Italic, Overline
 from gvdot.markup import Span, TextContent, TextOrTableContent, Underline
 from gvdot.markup import Table as HtmlTable
+from gvdot.markup import with_line_breaks
 
 from ._schema import Source, _ForeignKey, _Schema, _Table, _fold_name
 from ._schema import _load_schema
@@ -59,22 +60,14 @@ class Title:
 
         style = default.refine(self._style)
 
-        def decorate(content):
-            match style.decoration:
-                case "bold"      : return Bold(content)
-                case "italic"    : return Italic(content)
-                case "underline" : return Underline(content)
-                case "overline"  : return Overline(content)
-            return content
-
         if isinstance(content,str):
-            align = style.align
-            span = Span()
-            for line in content.splitlines():
-                span.add((decorate(line) if line else " "), BR(align=align))
-            content = span
-        else:
-            content = decorate(content)
+            content = with_line_breaks(content,align=style.align)
+
+        match style.decoration:
+            case "bold"      : content = Bold(content)
+            case "italic"    : content = Italic(content)
+            case "underline" : content = Underline(content)
+            case "overline"  : content = Overline(content)
 
         return Font(content, color=style.color,
                     face=style.face, point_size=style.size)
@@ -185,10 +178,18 @@ class Cluster(Group):
         block.graph(cluster=True, peripheries=0, style="solid",
                     margin=style.margin, bgcolor=style.bgcolor)
 
-        if style.border_style != 'none':
-            block.graph(penwidth=style.border_width,
-                        pencolor=style.border_color,
-                        style=style.border_style, peripheries=1)
+        border_style   = style.border_style
+        border_rounded = style.border_rounded
+
+        if border_style != 'none' or border_rounded:
+            border_width = style.border_width
+            if border_style == 'none':
+                border_style = 'solid,rounded'
+                border_width = 0
+            elif border_rounded:
+                border_style += ",rounded"
+            block.graph(penwidth=border_width, pencolor=style.border_color,
+                        style=border_style, peripheries=1)
 
         if (title := self._title) is not None:
             block.graph(label=title._markup(

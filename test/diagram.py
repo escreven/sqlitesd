@@ -196,6 +196,24 @@ def test_groups():
     assert 'person [label=' not in ranktext
 
 
+def test_rounded():
+    """
+    Clusters can have rounded borders, and rounded shapes when there are no
+    borders.
+    """
+    style = ClusterStyle(border_style='solid', border_rounded=True)
+    cluster = Cluster('person',style=style)
+    dot = schema_diagram(DB/"person.sql",groups=[cluster])
+    text = str(dot)
+    assert 'solid,rounded' in text
+
+    style = ClusterStyle(border_style='none', border_rounded=True)
+    cluster = Cluster('person',style=style)
+    dot = schema_diagram(DB/"person.sql",groups=[cluster])
+    text = str(dot)
+    assert 'solid,rounded' in text
+
+
 def test_palette():
     """
     Subschemas consume subschema color palette entries if and only if they have
@@ -218,6 +236,7 @@ def test_title():
     can be specified as simple strings or gvdot markup.
     """
     for decoration, tag in (
+            (None, None),
             ('bold','b'),
             ('italic','i'),
             ('underline','u'),
@@ -227,7 +246,10 @@ def test_title():
         title = Title('A & B\n\nC',location='b',style=style)
         text = str(schema_diagram(DB/"onetable.db",title=title))
         assert 'labelloc=b' in text and 'color="blue"' in text
-        assert f'<{tag}>A &amp; B</{tag}>' in text
+        if tag is not None:
+            assert re.match(rf'.*<{tag}>A &amp; B.*C.*</{tag}>',text, re.DOTALL)
+        else:
+            assert re.match(r'.*A &amp; B.*C.*',text, re.DOTALL)
         assert text.count('<br align="left"/>') == 3
 
     title = Title(Bold('Example'))

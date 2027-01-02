@@ -47,7 +47,7 @@ _dark_subschema_title_style = TitleStyle(
 
 _root_cluster_style = ClusterStyle(
     bgcolor="transparent", border_style="none",
-    border_width=1.0, margin=8.0)
+    border_width=1.0, border_rounded=False, margin=8.0)
 
 _light_cluster_style = ClusterStyle(
     _root_cluster_style, border_color="black")
