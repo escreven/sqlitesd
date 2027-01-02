@@ -107,7 +107,10 @@ Styles
       - Style of the cluster border
     * - **border_width**
       - float
-      - Width of the cluster border in points
+      - Width of the cluster border in points; can be zero
+    * - **border_rounded**
+      - bool
+      - Cluster borders are rounded if true, rectangular if false
     * - **border_color**
       - str
       - Color of the cluster border

@@ -7,7 +7,7 @@ from inspect import formatannotation
 from sqlitesd import __version__
 
 project = 'sqlitesd'
-copyright = '2026, Edward Screven'
+copyright = '2026-2027, Edward Screven'
 author = 'Edward Screven'
 
 version = re.match(r"\d+\.\d+",__version__)[0]  #type:ignore

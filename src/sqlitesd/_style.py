@@ -24,12 +24,13 @@ respect to the container, but within the group lines are left aligned, right
 aligned, or centered.
 """
 
-type BorderStyle = Literal['solid','dashed','dotted','rounded','none']
+type BorderStyle = Literal['solid','dashed','dotted','none']
 """
-Cluster border appearance and shape.  Solid, dashed, and dotted borders are
-always rectangular, while rounded borders are solid.  If the cluster has a
-visible background, the background will have the same shape as the border.
+Cluster border appearance.
 """
+
+# Runtime backwards compatibility.
+type _BorderStyleX = Literal['solid','dashed','dotted','none','rounded']
 
 type RankDir = Literal['TB','LR','BT','RL']
 """
@@ -171,23 +172,26 @@ class TitleStyle(Style):
 
 class ClusterStyle(Style):
 
-    bgcolor      : str
-    border_style : BorderStyle
-    border_width : float
-    border_color : str
-    margin       : float
+    bgcolor        : str
+    border_style   : BorderStyle
+    border_width   : float
+    border_rounded : bool
+    border_color   : str
+    margin         : float
 
     def __init__(self, base:ClusterStyle|None=None, *,
-            bgcolor      : str|None         = None,
-            border_style : BorderStyle|None = None,
-            border_width : float|None       = None,
-            border_color : str|None         = None,
-            margin       : float|None       = None):
+            bgcolor        : str|None         = None,
+            border_style   : BorderStyle|None = None,
+            border_width   : float|None       = None,
+            border_rounded : bool|None        = None,
+            border_color   : str|None         = None,
+            margin         : float|None       = None):
 
         _check(base,"base",ClusterStyle|None)
         _check_color(bgcolor,"bgcolor",noneok=True)
-        _check_choice(border_style,"border_style",BorderStyle,noneok=True)
+        _check_choice(border_style,"border_style",_BorderStyleX,noneok=True)
         _check_ge_0(border_width,"border_width",float|int|None)
+        _check(border_rounded,"border_rounded",bool|None)
         _check_color(border_color,"border_color",noneok=True)
         _check_ge_0(margin,"margin",float|int|None)
 
