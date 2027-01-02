@@ -413,6 +413,11 @@ def _load_schema(source:Source) -> _Schema:
         # use urlib.parse.quote, better to follow the directions in the SQLite
         # documentation.)
         #
+        # NOTE: pragma: no cover is required on the if statements below because
+        # we measure branch coverage and on Windows the branches are always
+        # taken.  (The branches are sometimes taken on Posix because there is a
+        # Windows filename test that runs even on on Posix.)
+        #
 
         database = fsdecode(filepath)
         database = database.replace("%","%25")
