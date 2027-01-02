@@ -173,14 +173,13 @@ def _build_groups(args:list[_GroupArg]) -> list[Group]:
     #
     # Loop invariants:
     #
-    #     args[i+1:] have disjoint group objects
+    #     args[i+1:] have disjoint group objects (which implies
+    #     no two groups of args[i+1:] are identical)
     #
-    #     no two groups of args[i+1:] are identical
+    #     if args[u].tableset is a proper superset of args[v].tableset, u < v
     #
-    #     if args[i].tableset is a proper superset of args[j].tableset, i < j
-    #
-    #     if args[i].tableset == args[j].tableset and args[i].kind has
-    #     higher priority than args[j].kind, i < j.
+    #     if args[u].tableset == args[j].tableset and args[u].kind has
+    #     higher priority than args[v].kind, u < v.
     #
 
     i = len(args) - 1
@@ -258,7 +257,7 @@ class _Adornment(argparse.Action):
 #
 # The default argparse help format is hard to read for complicated command
 # lines with lots of descriptive text.  Separating with blank lines and
-# allowing use of the METAVAR color in epilogue helps greatly.
+# allowing use of the METAVAR color in the epilogue helps greatly.
 #
 
 class _HelpFormatter(argparse.RawDescriptionHelpFormatter):
@@ -369,8 +368,8 @@ def _parser() -> argparse.ArgumentParser:
 
     style.add_argument('-e', '--stylesheet', type=_stylesheet, default=light,
         metavar='STYLESHEET',
-        help=f"""Select a stylesheet, one of {', '.join(ssnames)}.  "light" and
-             "dark" have transparent backgrounds.  The default is "light".""")
+        help=f"""Select a stylesheet, one of {', '.join(ssnames)}.  light and
+             dark have transparent backgrounds.  The default is light.""")
 
     style.add_argument('-d', '--rankdir', type=str.upper,
         choices=get_args(RankDir.__value__),

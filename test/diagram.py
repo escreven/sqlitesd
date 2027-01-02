@@ -199,7 +199,8 @@ def test_groups():
 def test_rounded():
     """
     Clusters can have rounded borders, and rounded shapes when there are no
-    borders.
+    borders.  "rounded" is still accepted at runtime as a border_style value
+    for backwards compatibility.
     """
     style = ClusterStyle(border_style='solid', border_rounded=True)
     cluster = Cluster('person',style=style)
@@ -212,6 +213,12 @@ def test_rounded():
     dot = schema_diagram(DB/"person.sql",groups=[cluster])
     text = str(dot)
     assert 'solid,rounded' in text
+
+    style = ClusterStyle(border_style='rounded')  #type:ignore
+    cluster = Cluster('person',style=style)
+    dot = schema_diagram(DB/"person.sql",groups=[cluster])
+    text = str(dot)
+    assert 'rounded' in text
 
 
 def test_palette():
@@ -347,6 +354,7 @@ def test_bad_style():
     for args in (dict(bgcolor=1), dict(bgcolor='#12'),
                  dict(border_style=0), dict(border_style='XX'),
                  dict(border_width='1'), dict(border_width=-1),
+                 dict(border_rounded=0),
                  dict(border_color=1), dict(border_color='#12'),
                  dict(margin='1'), dict(margin=-1)):
         expect_ex(ValueError,lambda: ClusterStyle(**args)) #type:ignore
