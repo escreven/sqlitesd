@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 1.0.1 - 2027-01-01
+
 #### Changed
 - Bump gvdot dependency to 1.8.0.
 - `border_rounded` is now a separate `CusterStyle` property, and `'rounded'`
